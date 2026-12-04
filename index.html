@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio Antonio Mora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: technical portfolio for management, honest and direct
+   IDEA control-room board: one dominant readout (selected project) with thin strips (the index) beside it
+   PICTURE the live board; each project's demo is its own instrument (map, star schema, pipeline lanes, defect board...)
+   COLOUR white, steel #d5dbe0 panels, black ink, alarm red #e8251a for the selected item and alerts; night #16191c
+   TYPE Inter Tight 600-700 display + Inter text, monospace only in consoles
+   LAYOUT laptop: header band, search + filters, strips 34% | readout 66%; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--ink:light-dark(#0b0d0f,#e9edf0);--panel:light-dark(#d5dbe0,#22282d);--soft:light-dark(#eef1f3,#1c2125);--line:light-dark(#b9c1c8,#363e45);--mute:light-dark(#4f5961,#9da7b0);--red:light-dark(#e8251a,#ff4d40);--ok:light-dark(#1d7a40,#5cc985);--amb:light-dark(#b87500,#f0b43c);--on-red:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1280px;margin:0 auto}
+.scroll{overflow-x:auto}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--panel);border-top:6px solid var(--ink)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.top h1{font-size:clamp(34px,4.6vw,50px)}
+.lead{font-size:17px;max-width:62ch;margin:14px 0 0}
+.who{margin:10px 0 0;color:var(--mute);font-weight:500}
+.reads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
+.read{padding:12px 12px 10px 0;border-bottom:1px solid var(--line)}
+.read:nth-child(odd){border-right:1px solid var(--line)}
+.read:nth-child(even){padding-left:14px}
+.read b{display:block;font:700 clamp(30px,4vw,44px)/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.read span{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+.cv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px;margin:0;padding-top:14px;border-top:1px solid var(--ink)}
+.cv dt{font-size:13px;font-weight:600;color:var(--mute)}
+.cv dd{margin:2px 0 0;font-size:14px;line-height:1.4}
+@media(max-width:760px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.cv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <h1>Antonio Mora, ingeniería en informática con foco en bases de datos</h1>
+      <p class="who">Ingeniería en Informática en DuocUC, sede San Joaquín, con especialización en Ciencia de Datos y Calidad de Software. Foco en bases de datos, BI e ingeniería full-stack.</p>
+      <p class="lead">Diez proyectos académicos, cada uno con su evidencia en GitHub, una demo interactiva construida alrededor de su punto más fuerte y un prototipo de uso de IA aplicado al proyecto.</p>
+    </div>
+    <div class="reads" id="reads" aria-label="Resumen del portafolio"></div>
+      <dl class="cv" style="grid-column:1/-1"><div><dt>Certificaciones</dt><dd>CertiProf SPLPC (Software Project Leader) y AIPMFPC (AI Project Manager Foundation)</dd></div><div><dt>Idioma</dt><dd>Inglés avanzado C1, TOEIC 900 puntos</dd></div><div><dt>Experiencia previa</dt><dd>Práctica laboral en Ambiental y Sectorial SpA (abril a julio de 2025): desarrollo web en WordPress, HTML, CSS y JavaScript, BI con Power BI y soporte de operaciones TI</dd></div></dl>
+  </div>
+</header>
+
+<style>
+.board{padding-top:28px}
+.tools{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:12px 20px;align-items:center;margin-bottom:20px}
+.search{position:relative}
+.search input{width:100%;font:16px Inter,sans-serif;min-height:44px;padding:0 40px 0 14px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:2px}
+.search button{position:absolute;right:2px;top:2px;width:40px;height:40px;border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:2px}
+.chip:hover{background:var(--soft)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);gap:clamp(16px,2.5vw,32px);align-items:start}
+.list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.strip{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:4px 10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 8px;color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.strip:hover{background:var(--soft)}
+.strip .n{font:700 22px/1 "Inter Tight",sans-serif;color:var(--mute);font-variant-numeric:tabular-nums;grid-row:span 2;padding-top:2px}
+.strip .t{font:600 17px/1.25 "Inter Tight",sans-serif}
+.strip .c{font-size:14px;color:var(--mute)}
+.strip[aria-current=true]{background:var(--red);color:var(--on-red)}
+.strip[aria-current=true] .n,.strip[aria-current=true] .c{color:var(--on-red)}
+.empty{padding:16px 8px;color:var(--mute)}
+.count{font-size:14px;color:var(--mute);margin:8px 0 0}
+@media(max-width:860px){.grid,.tools{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="band board" id="vitrina">
+  <div class="wrap">
+    <div class="tools">
+      <div class="search"><label for="q" style="position:absolute;left:-9999px">Buscar proyecto</label><input id="q" type="search" placeholder="Buscar por proyecto o tecnología" autocomplete="off"><button type="button" id="qx" aria-label="Limpiar búsqueda">×</button></div>
+      <div class="filters" id="filters" role="group" aria-label="Filtrar por área"></div>
+    </div>
+    <div class="grid">
+      <div><ol class="list" id="list" aria-label="Proyectos"></ol><p class="count" id="count"></p></div>
+      <article class="readout" id="detail"></article>
+    </div>
+  </div>
+</main>
+
+<style>
+.readout{background:var(--panel);padding:clamp(16px,2.4vw,30px)}
+.readout .cat{font-weight:600;font-size:14px;color:var(--mute);margin:0 0 8px}
+.readout h2{font-size:clamp(28px,3.4vw,40px)}
+.readout .sub{margin:8px 0 0;font-size:17px}
+.tabs{display:flex;flex-wrap:wrap;margin-top:20px;border-bottom:2px solid var(--ink)}
+.tab{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border:0;background:none;color:var(--ink);cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tab:hover{background:var(--soft)}
+.tab[aria-selected=true]{border-bottom-color:var(--red)}
+.pane{padding-top:18px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.facts h3{font-size:15px;margin-bottom:6px}
+.facts p,.facts ul{margin:0;font-size:15px}
+.facts ul{padding-left:18px}
+.facts li{margin-bottom:3px}
+.full{grid-column:1/-1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:14px;font-weight:500;background:var(--bg);border:1px solid var(--line);padding:3px 9px;border-radius:2px;white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;background:var(--ink);color:var(--bg);text-decoration:none;font:600 15px Inter,sans-serif;border:1px solid var(--ink);border-radius:2px;cursor:pointer}
+.btn.ghost{background:var(--bg);color:var(--ink)}
+.btn:hover{opacity:.88}
+.btn:disabled{opacity:.45;cursor:default}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.ai{background:var(--bg);border:1px solid var(--ink);padding:16px 18px}
+.ai h3{font-size:19px}
+.ai p{margin:8px 0 0;font-size:15px}
+.ai dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:14px 0 0;font-size:15px}
+.ai dt{font-weight:600}
+.ai dd{margin:0}
+@media(max-width:560px){.facts{grid-template-columns:minmax(0,1fr)}.ai dl{grid-template-columns:minmax(0,1fr)}.ai dd{margin-bottom:6px}}
+</style>
+
+<style>
+/* piezas de las demos */
+.demo{display:grid;gap:14px}
+.card{background:var(--bg);border:1px solid var(--line);padding:14px}
+.card>h4,.h4{font:600 14px Inter,sans-serif;color:var(--mute);margin:0 0 8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px}
+.kpi{background:var(--bg);border:1px solid var(--line);padding:10px 12px}
+.kpi span{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.kpi b{display:block;font:700 clamp(22px,2.6vw,30px)/1.1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi small{font-size:13px;color:var(--mute)}
+.kpi.alert b{color:var(--red)}
+.kpi.good b{color:var(--ok)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts .btn{min-height:40px;font-size:14px;padding:0 12px}
+.seg{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--ink);width:max-content;max-width:100%;border-radius:2px}
+.seg button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 12px;border:0;border-right:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fig{position:relative;width:100%}
+.fig svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:Inter,sans-serif;font-size:13px;fill:var(--ink)}
+svg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.row{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) max-content;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bar{height:16px;background:var(--soft);border:1px solid var(--line);display:flex}
+.bar i{display:block;height:100%;background:var(--ink);transition:width .35s}
+.bar i.hot{background:var(--red)}
+.bar i.lite{background:var(--mute)}
+.row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;padding:2px 10px;font-size:13px;font-weight:700;border:1px solid currentColor;border-radius:2px;white-space:nowrap}
+.pill.bad{color:var(--red)}.pill.good{color:var(--ok)}.pill.mid{color:var(--amb)}
+.term{background:#0d1013;color:#d6dde3;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;padding:12px 14px;overflow:auto;max-height:200px;white-space:pre;border:1px solid #2a3137;margin:0}
+.term .e{color:#ff6b5f}.term .o{color:#6fd391}.term .k{color:#8fb8ff}.term .m{color:#8a949c}
+.mini{width:100%;border-collapse:collapse;font-size:14px}
+.mini th,.mini td{border-bottom:1px solid var(--line);padding:6px;text-align:left}
+.mini th{font-size:13px;color:var(--mute)}
+.mini td.num,.mini th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mini tr.new td{animation:flash 1.2s}
+@keyframes flash{from{background:color-mix(in srgb,var(--red) 30%,transparent)}to{background:transparent}}
+.sample{font-size:13px;color:var(--mute);margin:0;padding:8px 10px;border-left:3px solid var(--line);background:var(--bg)}
+.lbl{font-size:13px;color:var(--mute);font-weight:600}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+input[type=range]{width:100%;accent-color:var(--red);height:28px}
+.ctl label{display:grid;gap:2px;font-size:14px;font-weight:600}
+.ctl label span{display:flex;justify-content:space-between;gap:8px}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap}
+.num-in{font:16px Inter,sans-serif;min-height:40px;padding:0 8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:2px;width:100%}
+@media(max-width:640px){.two,.cols3{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) max-content}}
+mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit;padding:0 2px;border-radius:2px}
+/* CodeFlow */
+.map{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;position:relative}
+.node{border:1px solid var(--line);background:var(--bg);padding:8px 6px;text-align:center;cursor:pointer;font:600 13px Inter,sans-serif;color:var(--ink);min-height:84px;display:grid;justify-items:center;gap:4px;border-radius:2px}
+.node svg{width:38px;height:38px}
+.node[data-s=done]{border-color:var(--ink)}
+.node[aria-pressed=true]{outline:3px solid var(--red);outline-offset:-3px}
+.code{background:#0d1013;color:#e7edf2;font:15px/1.6 ui-monospace,Consolas,monospace;padding:12px 14px;white-space:pre;overflow-x:auto;margin:0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{min-height:44px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:600 15px ui-monospace,Consolas,monospace;cursor:pointer;border-radius:2px}
+.opt[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--red);border-color:var(--red);color:#fff}
+.hint{border:1px solid var(--line);background:var(--soft);padding:10px 12px;font-size:15px}
+.hint b{display:block;font-size:13px;color:var(--mute)}
+.steps{display:flex;gap:4px;margin:4px 0}
+.steps i{flex:1;height:6px;background:var(--line)}
+.steps i.on{background:var(--red)}
+@media(max-width:640px){.map{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* tableros */
+.kan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kan>div{background:var(--soft);border:1px solid var(--line);padding:8px;min-height:120px}
+.kan h5{margin:0 0 6px;font:600 13px Inter,sans-serif;display:flex;justify-content:space-between}
+.dcard{display:block;width:100%;text-align:left;border:1px solid var(--line);border-left:5px solid var(--mute);background:var(--bg);color:var(--ink);padding:6px 8px;margin-bottom:6px;font:13px/1.35 Inter,sans-serif;cursor:pointer;border-radius:2px}
+.dcard b{font-weight:700}
+.dcard.s-Crítica{border-left-color:var(--red)}.dcard.s-Alta{border-left-color:var(--amb)}
+.lights{display:flex;gap:10px;align-items:center;background:#0d1013;padding:10px 14px;width:max-content;border-radius:30px}
+.lights i{width:26px;height:26px;border-radius:50%;background:#2b3238}
+.lights i.r.on{background:#ff4d40;box-shadow:0 0 14px #ff4d40}.lights i.a.on{background:#f0b43c;box-shadow:0 0 14px #f0b43c}.lights i.g.on{background:#3ccf73;box-shadow:0 0 14px #3ccf73}
+.lane{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 10px}
+.stage{border:1px solid var(--line);background:var(--bg);padding:8px;font-size:13px;position:relative;overflow:hidden}
+.stage b{display:block;font-size:14px}
+.stage .pg{position:absolute;left:0;bottom:0;height:4px;background:var(--red);width:0;transition:width .3s}
+.stage.on{border-color:var(--ink)}
+.cols{display:flex;align-items:flex-end;gap:3px;height:150px;border-bottom:1px solid var(--ink);padding-top:6px}
+.cols>div{flex:1;display:flex;flex-direction:column-reverse;height:100%;position:relative}
+.cols i{display:block;width:100%}
+.cols i.v{background:var(--ink)}.cols i.x{background:var(--red);opacity:.55}
+.cols>div.an{outline:2px solid var(--red);outline-offset:1px}
+.heat{display:grid;grid-template-columns:2em repeat(5,minmax(0,1fr));gap:3px;font-size:13px}
+.heat .c{aspect-ratio:1.5;border-radius:2px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:3px;padding:2px}
+.heat .ax{display:flex;align-items:center;justify-content:center;color:var(--mute);font-weight:600}
+.rk{font:700 12px Inter,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--ink);padding:2px 5px;border-radius:2px;cursor:pointer}
+.rk[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tl{display:flex;gap:4px;flex-wrap:wrap}
+.tl span{flex:1 1 90px;text-align:center;padding:8px 4px;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:600}
+.tl span.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mcards{display:grid;gap:8px}
+.mc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;border:1px solid var(--line);background:var(--bg);padding:8px 10px;font-size:14px}
+.mc.sel{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+</style>
+
+<style>
+.matrix h2,.how h2{font-size:clamp(28px,3.4vw,40px);max-width:26ch}
+.matrix p.intro,.how p.intro{max-width:66ch;margin:10px 0 22px;font-size:17px}
+table.mx{border-collapse:collapse;width:100%;font-size:15px}
+.mx th,.mx td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:center}
+.mx thead th{border-bottom:2px solid var(--ink);font:600 14px Inter,sans-serif;vertical-align:bottom}
+.mx th[scope=row]{text-align:left;font-weight:500;white-space:nowrap}
+.mx th[scope=row] a{text-decoration:none}
+.mx th[scope=row] a:hover{text-decoration:underline}
+.dot{display:inline-block;width:16px;height:16px;background:var(--ink);border-radius:2px}
+.dot.lite{background:none;border:2px solid var(--mute)}
+.mx tfoot td{font-weight:700;font-variant-numeric:tabular-nums;border-bottom:0;border-top:2px solid var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:12px;align-items:center}
+.key span{display:inline-flex;gap:6px;align-items:center}
+@media(max-width:600px){table.mx{font-size:13px}.mx th,.mx td{padding:7px 4px}.dot{width:12px;height:12px}}
+</style>
+<section class="band matrix" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>Bases de datos atraviesa buena parte del trabajo</h2>
+    <p class="intro">Cada fila es un proyecto y cada columna un área. El cuadro lleno marca el área principal; el contorno, un área que también se ejerció.</p>
+    <div class="scroll"><table class="mx" id="mx" aria-label="Matriz de proyectos por área"></table></div>
+    <div class="key"><span><i class="dot" aria-hidden="true"></i>Área principal</span><span><i class="dot lite" aria-hidden="true"></i>Área de apoyo</span></div>
+  </div>
+</section>
+
+<style>
+.cols-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);border-top:2px solid var(--ink);padding-top:18px}
+.cols-how h3{font-size:19px;margin-bottom:8px}
+.cols-how p{margin:0;font-size:15px}
+@media(max-width:760px){.cols-how{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer p{margin:0}
+footer a{font-weight:600}
+</style>
+<section class="band how">
+  <div class="wrap">
+    <h2>Cómo trabajo en equipo</h2>
+    <p class="intro">La mayoría de estos proyectos fueron grupales. En todos repartimos el trabajo por partes y lo ajustamos sobre la marcha: si a un integrante le costaba su parte, la intercambiábamos con la de otro. Por eso mi aporte cruza varias capas de cada proyecto y no se limita a una sola.</p>
+    <div class="cols-how">
+      <div><h3>Iterativo</h3><p>Entregas por incrementos verificables, con revisión cruzada en GitHub. En CodeFlow, sprints de dos semanas durante 18 semanas.</p></div>
+      <div><h3>Transversal</h3><p>Participé en análisis, modelado de datos, desarrollo, pruebas y documentación. Donde el rol quedó documentado, se indica en la ficha.</p></div>
+      <div><h3>Con evidencia</h3><p>Cada ficha enlaza a su carpeta en el repositorio centralizado, con código, informes y presentaciones entregadas.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Antonio Mora. Ingeniería en Informática, DuocUC sede San Joaquín.</p>
+    <p><a href="https://github.com/Antonimo1212/Portafolio-Antonio-Mora">Repositorio en GitHub</a> · <a href="https://www.linkedin.com/in/antonio-mora-perez-de-tudela/">Perfil en LinkedIn</a></p>
+  </div>
+</footer>
+
+<script>
+{
+const REPO='https://github.com/Antonimo1212/Portafolio-Antonio-Mora/tree/main/';
+const AREAS=[['bd','Bases de datos'],['bi','Datos y BI'],['qa','Calidad (QA)'],['fs','Full-stack'],['ia','IA y ML'],['gp','Arquitectura y gestión']];
+const P=[
+{id:'codeflow',t:'CodeFlow',c:'Full-stack · Proyecto de título',main:'fs',sup:['bd','qa','gp'],
+ sub:'Plataforma web gamificada y adaptativa para enseñar lógica de programación a estudiantes de primer año.',
+ prob:'Los estudiantes nuevos se frustran al pasar de la lógica al código, y los docentes no ven en tiempo real dónde se equivocan.',
+ sol:'Juego de 6 módulos (secuencias a POO) con retroalimentación inmediata, pistas graduadas, dificultad adaptativa y un dashboard docente con avance, tasa de acierto y estudiantes en riesgo.',
+ stack:['JavaScript','Python · FastAPI','PostgreSQL (Neon)','psycopg + pool de conexiones','JWT + Argon2','API REST (17 endpoints)','Scrum'],
+ rol:'Backend y motor de evaluación (rol documentado en el plan de pruebas), además de pruebas unitarias y de integración de la API. Equipo de 3 con Miguel Leyton (Product Owner, frontend y UX) y Alejandro Salas (arquitectura, base de datos y dashboard).',
+ ev:['Modelo relacional de 12 tablas en 3FN, ramas dev y production','Seguridad: rol leído desde la BD en cada request, límite de intentos de login','Plan de pruebas con trazabilidad requisito, historia y caso'],
+ ai:{n:'Tutor de pistas con modelo de lenguaje',p:'Usar el motor de evaluación ya construido como base para que un modelo de lenguaje redacte pistas a la medida del error de cada estudiante, y un modelo predictivo que anticipe quién va a abandonar.',use:'Capacitación interna y onboarding de personal nuevo, con seguimiento del avance de cada persona.',data:'Respuestas, tiempos y errores por ejercicio, que la plataforma ya registra.',paso:'Usar los datos del piloto con usuarios reales para comparar pistas fijas contra pistas generadas.',lvl:'Media'},
+ path:['CodeFlow MVP']},
+{id:'tellevoapp',t:'TeLlevoAPP',c:'Desarrollo móvil',main:'fs',sup:['qa'],
+ sub:'App móvil híbrida de viajes compartidos para estudiantes que van a la misma sede.',
+ prob:'Coordinar traslados entre estudiantes es informal y poco seguro.',
+ sol:'App con registro, inicio de sesión y recuperación de contraseña, perfil con foto, mapa con la ubicación del usuario, clima del destino, pantalla de pago (maqueta) e historial de viajes.',
+ stack:['Ionic 8','Angular 18','TypeScript','Capacitor 6 + Geolocation','Mapbox GL JS','Axios + OpenWeatherMap','Ionic Storage'],
+ rol:'Trabajo en equipo con reparto iterativo de pantallas y servicios.',
+ ev:['9 páginas: login, registro, recuperación, home, pago, historial, cuenta, configuración y 404','Servicios de historial de viajes, clima y carga, con archivos de prueba (spec)','Sesión persistente en el dispositivo con Ionic Storage'],
+ ai:{n:'Emparejamiento de viajes y demanda',p:'Un modelo que agrupe pasajeros por ruta y horario, y estime la demanda por franja para sugerir a quién conviene publicar un viaje.',use:'Planificación de rutas de reparto o de visitas a terreno, agrupando paradas cercanas.',data:'Historial de viajes con origen, destino y hora.',paso:'Reglas simples de cercanía y horario (como en la demo) antes de entrenar cualquier modelo.',lvl:'Media'},
+ path:['TeLlevoApp MVP']},
+{id:'data-warehouse',t:'Data Warehouse Importadora Samar',c:'Inteligencia de negocios',main:'bi',sup:['bd'],
+ sub:'Data warehouse de ventas con carga incremental, cubo OLAP y tableros para una importadora.',
+ prob:'La empresa tenía sus datos comerciales en una base transaccional y necesitaba análisis confiables y actualizados.',
+ sol:'Modelo dimensional Kimball con tabla de hechos de ventas y dimensiones de cliente, sucursal, fecha, producto y vendedor; ETL incremental; cubo OLAP y dashboards en Power BI.',
+ stack:['SQL Server','SSIS (ETL incremental)','Metodología Kimball','Cubo OLAP','Power BI'],
+ rol:'En dupla con Miguel Leyton, repartiendo y alternando modelado, ETL, cubo y tableros.',
+ ev:['KPI: unidades por mes, total neto mensual, ingresos por sucursal, vendedor y categoría','Tabla de hechos FACT_VENTAS_CATEGORIA','Entrega de ETL, cubo y tablero (.pbix)'],
+ ai:{n:'Preguntas en lenguaje natural sobre el cubo',p:'Una capa conversacional que traduzca preguntas como "¿qué sucursal cayó este mes?" a consultas sobre el modelo dimensional, más un pronóstico de ventas por categoría.',use:'Reportes de gestión sin depender de un analista para cada consulta; automatización de los reportes periódicos.',data:'El mismo modelo estrella, con definiciones de KPI documentadas.',paso:'Catálogo de 20 preguntas frecuentes con su SQL validado, para medir qué tan bien responde el asistente.',lvl:'Media'},
+ path:['Inteligencia de negocios','Examen Transversal']},
+{id:'big-data-nestle',t:'Pipeline Big Data Nestlé USA',c:'Big Data en la nube',main:'bi',sup:['bd','ia'],
+ sub:'Dos flujos en Google Cloud, por lotes y en tiempo real, sobre ventas simuladas de Nestlé en Estados Unidos.',
+ prob:'Procesar grandes volúmenes de ventas con errores (fechas inválidas, tipos mal escritos) y entregarlos limpios para decidir.',
+ sol:'Flujo batch con Cloud Storage, Data Fusion, Dataflow y BigQuery; flujo streaming con Pub/Sub, Cloud Scheduler y Dataflow en ventanas de 2 minutos; visualización en Looker Studio.',
+ stack:['Google Cloud','BigQuery','Cloud Data Fusion','Dataflow','Pub/Sub','Looker Studio','Python'],
+ rol:'Equipo con Miguel Leyton y Alejandro Salas, con reparto iterativo de etapas del pipeline.',
+ ev:['Dataset simulado de más de 5.000 transacciones, en CSV y JSON','Limpieza en Wrangler y consultas de validación en BigQuery','Monitoreo de latencia y tasa de consumo en Dataflow'],
+ ai:{n:'Detección de anomalías en tiempo real',p:'Un modelo sobre el flujo de streaming que marque transacciones o caídas de venta fuera de lo normal en el momento en que ocurren.',use:'Alertas sobre ventas, pagos o cargas de datos que se salen del patrón esperado.',data:'Eventos de transacción con fecha, canal, producto y monto.',paso:'Empezar con umbrales estadísticos (como en la demo) y pasar a un modelo solo si generan demasiadas falsas alarmas.',lvl:'Media'},
+ path:['Nestle BigData']},
+{id:'qa-madaax',t:'System&Architect: QA del inventario MADAAX',c:'Calidad de software',main:'qa',sup:['bd'],
+ sub:'Certificación de calidad de un sistema de inventario: productos, stock, movimientos y búsqueda.',
+ prob:'Asegurar que el sistema cumple sus requisitos funcionales y no funcionales antes de liberarlo.',
+ sol:'Plan de pruebas, diseño y ejecución de casos, informe de defectos con métricas y resumen ejecutivo con recomendaciones.',
+ stack:['Plan de pruebas','Casos de prueba','Pruebas de rendimiento','Pruebas de seguridad (RBAC)','Métricas de defectos','Selenium · Playwright · Cypress'],
+ rol:'Equipo MADAAX, con reparto iterativo de planificación, ejecución y reporte. Complementado con un proyecto de automatización para el almacén Los Yuyitos, junto a Diego Jiménez y Miguel Leyton.',
+ ev:['Pruebas unitarias, de integración, funcionales, de seguridad y de rendimiento','Meta de respuesta bajo 2 s con 20 usuarios concurrentes','Informe de defectos y métricas, y resumen ejecutivo'],
+ ai:{n:'Casos de prueba y triage asistidos',p:'Generar borradores de casos de prueba a partir de las historias de usuario, y clasificar defectos nuevos por severidad y módulo para priorizarlos.',use:'Ordenar incidencias entrantes y acelerar la revisión antes de cada despliegue.',data:'Historias de usuario y registro histórico de defectos.',paso:'Comparar la clasificación sugerida con la de una persona durante dos semanas.',lvl:'Baja'},
+ path:['Calidad de Software','Examen Transversal'],path2:['Automatizacion de pruebas']},
+{id:'pet-amigos',t:'System&Architect: Pet Amigos',c:'Arquitectura e integración',main:'gp',sup:['fs'],
+ sub:'Arquitectura e integración de un e-commerce de productos para mascotas.',
+ prob:'El negocio tenía seguimiento de pedidos manual, pagos poco ágiles y soporte sin automatizar.',
+ sol:'Documento de arquitectura con vistas lógica, de procesos, implementación y despliegue, evaluación ATAM, matriz de riesgos e integración del pago con Transbank Webpay.',
+ stack:['Django','Arquitectura 4+1','ATAM','Transbank Webpay','SOAP','BPMN (Bizagi)'],
+ rol:'Equipo MADAAX, con reparto iterativo de vistas, escenarios de calidad e integración.',
+ ev:['Escenarios de calidad y árbol de utilidades','Decisiones de diseño y análisis de reutilización','Video de demostración de la integración'],
+ ai:{n:'Asistente de pedidos y pagos',p:'Un asistente que responda el estado de pedidos consultando el sistema, y un modelo que señale pagos fallidos o sospechosos.',use:'Atención al cliente y monitoreo de transacciones.',data:'Estados de pedido y registro de transacciones.',paso:'Responder solo "¿dónde está mi pedido?" con datos reales antes de ampliar el alcance.',lvl:'Media'},
+ path:['Arquitectura Software','Examen Transversal'],path2:['Integracion de Plataformas']},
+{id:'crisp-dm',t:'Ciencia de datos y minería de datos',c:'Ciencia de datos · CRISP-DM',main:'ia',sup:['bi','bd'],
+ sub:'Predicción de lluvia en Australia con 142.193 registros (weatherAUS), más ventas semanales retail y riesgo crediticio, todo con CRISP-DM.',
+ prob:'Anticipar si lloverá mañana y cuánto, con datos incompletos y desbalanceados; y, en el caso retail, anticipar ventas y distinguir clientes de riesgo.',
+ sol:'Limpieza con imputación, IQR adaptativo e Isolation Forest; 4 clasificadores con ajuste por desbalance, 3 regresores y 4 algoritmos de clustering. En retail, regresiones y Random Forest con curva ROC.',
+ stack:['Python','pandas','scikit-learn','Gradient Boosting','Random Forest','Isolation Forest','K-Means · DBSCAN · GMM','weatherAUS','CRISP-DM'],
+ rol:'Minería de Datos (weatherAUS): dupla con Matías Abarca. Machine Learning (ventas y riesgo): equipo con Miguel Leyton y Diego Jiménez. En ambos, reparto iterativo por fases.',
+ ev:['weatherAUS: Gradient Boosting con umbral 0,35 llega a 84,8% de exactitud y detecta 64% de los días con lluvia; un modelo que siempre dice "no llueve" tendría 77,6%','Criterios de éxito fijados antes de modelar; el clustering no alcanzó la meta (Silhouette 0,18 frente a 0,30)','Retail: las variables externas explican menos del 2% de las ventas (R² 0,005 a 0,017)'],
+ ai:{n:'Scoring como servicio',p:'Publicar los modelos como una API que entregue probabilidad, decisión y razones principales, para usarlos dentro de los flujos existentes (alertas de lluvia, evaluación de clientes).',use:'Evaluar clientes, proveedores u órdenes antes de aprobarlos, o activar alertas operativas por clima.',data:'Historial propio etiquetado (pagos, eventos) y variables del negocio, no solo externas.',paso:'Entrenar con datos históricos propios, revisar sesgos y comparar contra la decisión manual antes de usarlo.',lvl:'Media'},
+ path:['Mineria Datos'],path2:['Fund. MachineLearning','EXAMEN TRANSVERSAL']},
+{id:'deep-learning',t:'Deep Learning multimodal',c:'Inteligencia artificial',main:'ia',sup:[],
+ sub:'Red que combina imagen y texto: CNN sobre Fashion-MNIST y LSTM/Transformer sobre reseñas IMDB.',
+ prob:'Integrar dos tipos de datos distintos en una sola predicción coherente.',
+ sol:'CNN para rasgos visuales, LSTM y Transformer para sentimiento, y fusión tardía de ambas representaciones en un clasificador final.',
+ stack:['Python','Keras / TensorFlow','CNN','LSTM','Transformers'],
+ rol:'Equipo de 4 con Miguel Leyton, Diego Jiménez y Alexander Sáez, con reparto iterativo de modelos e informe.',
+ ev:['CNN: 92% de precisión','Texto: LSTM y Transformer entre 79% y 80%','Fusión: 79%, con dominancia de la modalidad de texto, analizada en el informe'],
+ ai:{n:'Clasificación de correos y solicitudes entrantes',p:'Aplicar el modelo de texto para clasificar correos y solicitudes por tema y tono, y priorizar los urgentes.',use:'Bandejas de soporte compartidas, derivando cada mensaje al área correcta.',data:'Mensajes históricos etiquetados por tema y resultado, anonimizados.',paso:'Partir con un modelo preentrenado y medir aciertos contra una muestra etiquetada a mano.',lvl:'Media'},
+ path:['DeepLearning','Examen transversal']},
+{id:'oracle-plsql',t:'Bases de datos Oracle: SQL y PL/SQL',c:'Bases de datos',main:'bd',sup:['bi'],
+ sub:'Consultas avanzadas y lógica de negocio dentro de la base de datos.',
+ prob:'Automatizar reglas de negocio directamente en la base, sin depender de la aplicación.',
+ sol:'Triggers, procedimientos y packages en PL/SQL; por ejemplo, un trigger que calcula el puntaje final de una postulación y define si es seleccionada. Consultas con operadores SET y subconsultas.',
+ stack:['Oracle','PL/SQL','Triggers','Packages','SQL avanzado'],
+ rol:'Trabajo en conjunto con Miguel Leyton, con reparto iterativo de ejercicios.',
+ ev:['Exámenes transversales de Programación de BD y de Consultas','Manejo de excepciones dentro de triggers','Scripts de creación, carga y consulta'],
+ ai:{n:'Asistente de SQL y documentación',p:'Un asistente que traduzca preguntas a SQL revisable y documente automáticamente triggers y procedimientos existentes.',use:'Automatización de reportes desde la base y traspaso de conocimiento sobre lógica heredada.',data:'Esquema de la base y código PL/SQL.',paso:'Generar documentación de objetos existentes, que no modifica nada y se revisa fácil.',lvl:'Baja'},
+ path:['Programacion BD','EXAMEN_TRANSVERSAL'],path2:['Consulta B']},
+{id:'e-shop',t:'Plan de gestión de riesgos E-Shop',c:'Gestión de proyectos',main:'gp',sup:[],
+ sub:'Plan formal de gestión de riesgos para una empresa ficticia de comercio electrónico.',
+ prob:'Identificar, valorar y responder a los riesgos de un proyecto antes de que afecten plazo y presupuesto.',
+ sol:'Registro de riesgos ES-01 a ES-06 con planes de respuesta y monitoreo, presupuesto jerárquico en CLP, matriz RACI, análisis crítico de una simulación Monte Carlo y carta Gantt.',
+ stack:['Gestión de riesgos','Matriz RACI','Simulación Monte Carlo','Carta Gantt','Presupuesto'],
+ rol:'Trabajo grupal, con reparto iterativo de secciones del plan a lo largo de varias evaluaciones.',
+ ev:['Planes de respuesta y monitoreo por riesgo','Presupuesto en CLP por niveles','Evolución del plan hasta el examen transversal'],
+ ai:{n:'Alerta temprana de riesgos',p:'Un modelo que lea el avance real de tareas y gastos y avise cuándo un riesgo del registro se está materializando, sugiriendo la respuesta ya planificada.',use:'Seguimiento de proyectos internos con menos revisión manual.',data:'Avance de tareas, horas y gastos frente a lo planificado.',paso:'Alertas por desviación simple (plan contra real) antes de cualquier modelo.',lvl:'Media'},
+ path:null}
+];
+
+/* ---------- utilidades ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=p=>REPO+p.map(encodeURIComponent).join('/');
+const aname=k=>AREAS.find(a=>a[0]===k)[1];
+const fmt=n=>Math.round(n).toLocaleString('es-CL');
+const dec=(n,d=1)=>n.toFixed(d).replace('.',',');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const rng=seed=>()=>(seed=seed*16807%2147483647)/2147483647;
+const gauss=r=>{const u=r()||1e-9,w=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*w)};
+const bar=(lab,pct,val,cls='')=>`<div class="row"><span>${lab}</span><div class="bar"><i class="${cls}" style="width:${clamp(pct,0,100)}%"></i></div><b>${val}</b></div>`;
+const kpi=(lab,val,sub='',cls='')=>`<div class="kpi ${cls}"><span>${lab}</span><b>${val}</b>${sub?`<small>${sub}</small>`:''}</div>`;
+const sample=t=>`<p class="sample">${t||'Datos de muestra y reglas simplificadas para ilustrar el funcionamiento; no son resultados reales del proyecto.'}</p>`;
+const seg=(id,opts,sel)=>`<div class="seg" id="${id}" role="group">${opts.map(o=>`<button type="button" data-v="${o[0]}" aria-pressed="${o[0]===sel}">${o[1]}</button>`).join('')}</div>`;
+const setSeg=(root,id,v)=>$$('#'+id+' button',root).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+const wOf=el=>Math.max(260,el.clientWidth||560);
+let timers=[];const every=(f,ms)=>{const t=setInterval(f,ms);timers.push(t);return t};const later=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t);return t};
+const stopAll=()=>{timers.forEach(t=>{clearInterval(t);clearTimeout(t)});timers=[]};
+let redraw=null;
+const gauge=(v,lab)=>{const a=Math.PI*(1-v/100),x=60+48*Math.cos(a),y=62-48*Math.sin(a),col=v>55?'var(--red)':v>30?'var(--amb)':'var(--ok)';
+ return `<svg viewBox="0 0 120 76" role="img" aria-label="${lab} ${Math.round(v)} de 100"><path d="M12 62 A48 48 0 0 1 108 62" fill="none" stroke="var(--line)" stroke-width="12"/><path d="M12 62 A48 48 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${col}" stroke-width="12"/><text x="60" y="58" text-anchor="middle" style="font:700 22px 'Inter Tight',sans-serif;fill:var(--ink)">${Math.round(v)}</text><text x="60" y="74" text-anchor="middle" style="font-size:11px;fill:var(--mute)">${lab}</text></svg>`};
+const ring=p=>`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="20" cy="20" r="15" fill="none" stroke="${p>=100?'var(--ok)':'var(--red)'}" stroke-width="5" stroke-dasharray="${(p/100*94.2).toFixed(1)} 94.2" transform="rotate(-90 20 20)"/></svg>`;
+
+const D={};
+
+/* ---------- CodeFlow ---------- */
+const CF=[
+ {m:'Secuencias',q:'x = 2\nx = x + 3\nimprimir(x)',o:['2','3','5','x'],a:2,h:['Lee las líneas en orden: cada una cambia el valor de x.','Después de la primera línea x vale 2. ¿Qué pasa al sumarle 3?','x pasa de 2 a 2 + 3. Se imprime el valor final de x.']},
+ {m:'Condicionales',q:'edad = 16\nsi edad >= 18:\n    imprimir("Adulto")\nsino:\n    imprimir("Menor")',o:['Adulto','Menor','Nada','Error'],a:1,h:['La condición decide cuál de los dos bloques se ejecuta.','¿16 es mayor o igual que 18?','Como 16 >= 18 es falso, se ejecuta el bloque "sino".']},
+ {m:'Bucles',q:'total = 0\npara i desde 1 hasta 4:\n    total = total + i\nimprimir(total)',o:['4','6','10','15'],a:2,h:['El bucle repite la suma una vez por cada valor de i.','i toma los valores 1, 2, 3 y 4. Súmalos a total uno por uno.','total = 1 + 2 + 3 + 4.']},
+ {m:'Programación',q:'funcion doble(n):\n    retornar n * 2\n\nimprimir(doble(doble(3)))',o:['6','9','12','36'],a:2,h:['Resuelve primero la llamada de adentro.','doble(3) devuelve 6. Luego se calcula doble de ese resultado.','doble(6) = 6 * 2.']},
+ {m:'Algoritmos',q:'lista = [4, 9, 7, 1]\nbuscar 7 con búsqueda lineal\n¿cuántas comparaciones hace?',o:['1','2','3','4'],a:2,h:['La búsqueda lineal revisa un elemento a la vez, desde el inicio.','Compara 4, luego 9... ¿en qué posición aparece el 7?','Se detiene al encontrarlo: 4, 9 y 7.']},
+ {m:'POO · Jefe final',q:'clase Animal:\n    sonido() -> "..."\nclase Perro hereda Animal:\n    sonido() -> "Guau"\n\na = Perro()\nimprimir(a.sonido())',o:['...','Guau','Animal','Error'],a:1,h:['Perro redefine un método que hereda de Animal.','Cuando el objeto es un Perro, ¿qué versión de sonido() se usa?','Polimorfismo: se ejecuta la versión de la clase hija.']}
+];
+D.codeflow={
+ html:()=>`<div class="demo">
+ <div class="card"><h4>Mapa de módulos: elige uno para jugar</h4><div class="map" id="cfMap"></div></div>
+ <div class="two">
+  <div class="card"><h4 id="cfTitle"></h4><pre class="code" id="cfQ"></pre><div class="opts" id="cfO" style="margin-top:10px"></div>
+   <div class="acts" style="margin-top:10px"><button class="btn" type="button" id="cfRun">Probar respuesta</button><button class="btn ghost" type="button" id="cfNext">Siguiente módulo</button></div>
+   <div id="cfFb" style="margin-top:10px" aria-live="polite"></div></div>
+  <div class="card"><h4>Tablero docente: este estudiante</h4><div class="two" style="gap:8px;align-items:center"><div id="cfG"></div><div id="cfK" class="kpis" style="grid-template-columns:minmax(0,1fr)"></div></div>
+   <div id="cfB" style="margin-top:8px"></div>
+   <div class="lbl" style="margin-top:10px">Cargar un perfil de ejemplo</div><div class="acts" style="margin-top:6px"><button class="btn ghost" type="button" data-p="bien">Avanza bien</button><button class="btn ghost" type="button" data-p="mal">Con dificultades</button><button class="btn ghost" type="button" data-p="cero">Reiniciar</button></div></div>
+ </div>${sample('Ejercicios escritos para la demo con el mismo formato del juego (pregunta, opciones, tres pistas). Las reglas de riesgo y dificultad están simplificadas.')}</div>`,
+ init:root=>{let S;const reset=p=>{S={cur:2,sel:null,fails:Array(6).fill(0),done:new Set([0,1]),tries:10,ok:7,time:48,t0:Date.now()};
+   if(p==='bien')Object.assign(S,{cur:4,done:new Set([0,1,2,3]),tries:14,ok:13,time:34});
+   if(p==='mal')Object.assign(S,{cur:1,done:new Set([0]),tries:21,ok:8,time:96,fails:[2,4,0,0,0,0]});
+   if(p==='cero')Object.assign(S,{cur:0,done:new Set(),tries:0,ok:0,time:0})};
+  const risk=()=>{const acc=S.tries?S.ok/S.tries:1;return clamp((1-acc)*70+Math.max(0,S.time-50)*.45+S.fails.reduce((a,b)=>a+b,0)*3,0,100)};
+  const map=()=>{$('#cfMap',root).innerHTML=CF.map((c,i)=>{const st=S.done.has(i)?'done':i===S.cur?'cur':'open';const p=S.done.has(i)?100:i===S.cur?Math.min(90,S.fails[i]*20+10):0;return `<button class="node" type="button" data-i="${i}" data-s="${st}" aria-pressed="${i===S.cur}">${ring(p)}<span>${i+1}. ${c.m}</span></button>`}).join('')};
+  const ex=()=>{const c=CF[S.cur];S.sel=null;S.t0=Date.now();$('#cfTitle',root).textContent=`Módulo ${S.cur+1} · ${c.m}: ¿qué imprime?`;$('#cfQ',root).textContent=c.q;$('#cfO',root).innerHTML=c.o.map((o,i)=>`<button class="opt" type="button" data-o="${i}" aria-pressed="false">${esc(o)}</button>`).join('');$('#cfFb',root).innerHTML=S.done.has(S.cur)?'<div class="hint"><b>Módulo completado</b>Puedes repetirlo o pasar al siguiente.</div>':''};
+  const dash=()=>{const acc=S.tries?S.ok/S.tries*100:0,r=risk(),av=S.done.size/6*100;
+   $('#cfG',root).innerHTML=gauge(r,'riesgo');
+   $('#cfK',root).innerHTML=kpi('Nivel de riesgo',r>55?'Alto':r>30?'Medio':'Bajo','',r>55?'alert':r<=30?'good':'');
+   $('#cfB',root).innerHTML=bar('Avance',av,Math.round(av)+'%')+bar('Tasa de acierto',acc,Math.round(acc)+'%',acc<50?'hot':'')+bar('Tiempo promedio',S.time/120*100,Math.round(S.time)+' s',S.time>80?'hot':'')+bar('Intentos',S.tries/30*100,S.tries,'lite')};
+  const all=()=>{map();ex();dash()};
+  root.addEventListener('click',e=>{const n=e.target.closest('.node');if(n){S.cur=+n.dataset.i;map();ex();return}
+   const o=e.target.closest('.opt');if(o){S.sel=+o.dataset.o;$$('.opt',root).forEach(b=>{b.className='opt';b.setAttribute('aria-pressed',b===o)});return}
+   const p=e.target.closest('[data-p]');if(p){reset(p.dataset.p);all();return}
+   if(e.target.id==='cfNext'){S.cur=(S.cur+1)%6;map();ex();return}
+   if(e.target.id==='cfRun'){const c=CF[S.cur];if(S.sel===null){$('#cfFb',root).innerHTML='<div class="hint"><b>Falta una respuesta</b>Elige una opción antes de probar.</div>';return}
+    const secs=clamp((Date.now()-S.t0)/1000,4,120);S.time=S.tries?(S.time*S.tries+secs)/(S.tries+1):secs;S.tries++;
+    const btn=$(`.opt[data-o="${S.sel}"]`,root);
+    if(S.sel===c.a){S.ok++;const first=S.fails[S.cur]===0;S.done.add(S.cur);btn.className='opt right';$('#cfFb',root).innerHTML=`<div class="hint"><b>Correcto</b>${first?'Al primer intento: el motor <strong>sube la dificultad</strong> del siguiente ejercicio.':'Resuelto con ayuda: el motor <strong>mantiene la dificultad</strong>.'}</div>`}
+    else{S.fails[S.cur]++;const k=Math.min(3,S.fails[S.cur]);btn.className='opt wrong';$('#cfFb',root).innerHTML=`<div class="hint"><b>Pista ${k} de 3</b>${esc(c.h[k-1])}<div class="steps">${[1,2,3].map(i=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div>${k>=3?'<span class="note">Tres fallos: el motor <strong>baja la dificultad</strong> y el caso aparece en el tablero docente.</span>':''}</div>`}
+    map();dash()}});
+  reset();all();}
+};
+
+/* ---------- TeLlevoAPP ---------- */
+D.tellevoapp={
+ html:()=>`<div class="demo"><div class="card"><h4>Toca el plano para mover tu punto de recogida</h4>
+  <div class="acts" style="margin-bottom:8px;align-items:center"><span class="lbl">Sales a las</span>${seg('tlH',[['07:30','07:30'],['08:00','08:00'],['08:30','08:30']],'08:00')}<span class="lbl">Desvío máx.</span>${seg('tlD',[['1','1 km'],['2','2 km'],['3','3 km']],'2')}</div>
+  <div class="fig" id="tlMap" style="cursor:crosshair"></div></div>
+  <div class="two"><div class="card"><h4>Conductores compatibles</h4><div class="mcards" id="tlL"></div></div>
+  <div class="card"><h4>Estado del viaje reservado</h4><div id="tlS"></div></div></div>
+  ${sample('Plano esquemático con conductores de ejemplo. En la app real la posición viene de Capacitor Geolocation y el mapa se dibuja con Mapbox GL; aquí el desvío se calcula como distancia del punto a la ruta.')}</div>`,
+ init:root=>{const KW=10,KH=6,SEDE=[8.8,3.1];const DR=[['Camila',[0.8,1.0],'07:40',3],['Benjamín',[1.2,5.2],'08:05',2],['Valentina',[2.6,2.4],'08:10',1],['Tomás',[1.8,0.5],'08:35',4],['Isidora',[4.2,5.3],'07:55',2]];
+  let me=[3.4,3.6],hh='08:00',dmax=2,sel=null,stage=0;const mins=h=>+h.slice(0,2)*60+ +h.slice(3);
+  const proj=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy),0,1);return [a[0]+t*dx,a[1]+t*dy]};
+  const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+  const calc=()=>DR.map(d=>{const q=proj(me,d[1],SEDE),dv=dist(me,q),dt=Math.abs(mins(d[2])-mins(hh));return {d,q,dv,dt,ok:dv<=dmax&&dt<=20}}).sort((a,b)=>(b.ok-a.ok)||a.dv-b.dv);
+  const draw=()=>{const el=$('#tlMap',root),W=wOf(el),H=Math.round(W*.5),pad=14,sx=x=>pad+x/KW*(W-2*pad),sy=y=>pad+y/KH*(H-2*pad);const M=calc();
+   let g='';for(let i=0;i<=KW;i++)g+=`<line x1="${sx(i)}" y1="${sy(0)}" x2="${sx(i)}" y2="${sy(KH)}" stroke="var(--line)" stroke-width="${i%5?0.5:1}"/>`;for(let j=0;j<=KH;j++)g+=`<line x1="${sx(0)}" y1="${sy(j)}" x2="${sx(KW)}" y2="${sy(j)}" stroke="var(--line)" stroke-width="0.5"/>`;
+   const routes=M.map(m=>{const d=m.d,on=m.ok,s=sel===d[0];return `<line x1="${sx(d[1][0])}" y1="${sy(d[1][1])}" x2="${sx(SEDE[0])}" y2="${sy(SEDE[1])}" stroke="${s?'var(--red)':on?'var(--ink)':'var(--mute)'}" stroke-width="${s?5:on?3:1.5}" stroke-dasharray="${on?'':'5 5'}" opacity="${on?1:.6}"/>`+(on?`<line x1="${sx(me[0])}" y1="${sy(me[1])}" x2="${sx(m.q[0])}" y2="${sy(m.q[1])}" stroke="var(--red)" stroke-dasharray="3 3"/>`:'')}).join('');
+   const pts=DR.map(d=>`<circle cx="${sx(d[1][0])}" cy="${sy(d[1][1])}" r="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text class="halo" x="${sx(d[1][0])+9}" y="${sy(d[1][1])+4}">${d[0]}</text>`).join('');
+   el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Plano de rutas"><rect x="${pad}" y="${pad}" width="${W-2*pad}" height="${H-2*pad}" fill="var(--soft)"/>${g}${routes}${pts}<rect x="${sx(SEDE[0])-11}" y="${sy(SEDE[1])-11}" width="22" height="22" fill="var(--ink)"/><text class="halo" x="${sx(SEDE[0])}" y="${sy(SEDE[1])+28}" text-anchor="middle" style="font-weight:700">Sede</text><circle cx="${sx(me[0])}" cy="${sy(me[1])}" r="16" fill="var(--red)" opacity=".18"><animate attributeName="r" values="10;20;10" dur="2s" repeatCount="indefinite"/></circle><circle cx="${sx(me[0])}" cy="${sy(me[1])}" r="8" fill="var(--red)"/><text class="halo" x="${sx(me[0])}" y="${sy(me[1])-14}" text-anchor="middle" style="font-weight:700">Tú</text><text x="${W-pad-4}" y="${H-pad-6}" text-anchor="end" style="fill:var(--mute);font-size:12px">cuadrícula de 1 km</text></svg>`;
+   el.onclick=ev=>{const r=el.getBoundingClientRect();me=[clamp((ev.clientX-r.left-pad)/(W-2*pad)*KW,0,KW),clamp((ev.clientY-r.top-pad)/(H-2*pad)*KH,0,KH)];sel=null;stage=0;draw()};
+   $('#tlL',root).innerHTML=M.map(m=>`<div class="mc ${sel===m.d[0]?'sel':''}"><div><b>${m.d[0]}</b> · sale ${m.d[2]} · ${m.d[3]} cupo${m.d[3]>1?'s':''}<br><span class="note" style="margin:0">Desvío ${dec(m.dv)} km · diferencia ${m.dt} min</span></div>${m.ok?`<button class="btn" type="button" data-r="${m.d[0]}" style="min-height:40px">Reservar</button>`:'<span class="pill bad">No calza</span>'}</div>`).join('');
+   const ST=['Publicado','Reservado','En camino','Finalizado'];
+   $('#tlS',root).innerHTML=sel?`<div class="tl">${ST.map((s,i)=>`<span class="${i<=stage?'on':''}">${s}</span>`).join('')}</div><p style="margin:10px 0">Viaje con <b>${esc(sel)}</b>. ${['Esperando confirmación.','Cupo confirmado: queda en tu historial.','El conductor va hacia tu punto.','Llegaste a la sede.'][stage]}</p><button class="btn" type="button" id="tlAdv" ${stage>=3?'disabled':''}>Avanzar estado</button>`:'<p class="note" style="margin:0">Reserva un conductor compatible para seguir el viaje.</p>'};
+  root.addEventListener('click',e=>{const s=e.target.closest('#tlH button,#tlD button');if(s){const id=s.parentElement.id;if(id==='tlH')hh=s.dataset.v;else dmax=+s.dataset.v;setSeg(root,id,s.dataset.v);sel=null;stage=0;draw();return}
+   const r=e.target.closest('[data-r]');if(r){sel=r.dataset.r;stage=1;draw();return}
+   if(e.target.id==='tlAdv'){stage=Math.min(3,stage+1);draw()}});
+  draw();return draw;}
+};
+
+/* ---------- Data Warehouse ---------- */
+const samarFacts=()=>{const r=rng(7),SU=['Centro','Norte','Sur'],CA=['Electrónica','Hogar','Herramientas','Accesorios'],VE=['V-01','V-02','V-03','V-04'],CL=['Empresa','Persona'];
+ const F=[];for(let m=1;m<=6;m++)for(let i=0;i<45;i++){const u=1+Math.floor(r()*12),cat=CA[Math.floor(r()*4)];F.push({m,suc:SU[Math.floor(r()*3)],cat,ven:VE[Math.floor(r()*4)],cli:CL[r()<.6?0:1],uni:u,neto:u*(6000+Math.floor(r()*30000))*(cat==='Electrónica'?1.8:1)*(1+m*.04)})}
+ return F};
+
+D['data-warehouse']={
+ html:()=>`<div class="demo"><div class="two">
+  <div class="card"><h4>Modelo estrella: toca una dimensión para analizar</h4><div class="fig" id="dwStar"></div></div>
+  <div class="card"><h4>Indicadores</h4><div class="kpis" id="dwK"></div><div class="acts" style="margin-top:10px">${seg('dwP',[['S','Semestre'],['T1','Ene-Mar'],['T2','Abr-Jun']],'S')}${seg('dwM',[['neto','Total neto'],['uni','Unidades']],'neto')}</div></div></div>
+  <div class="two"><div class="card"><h4 id="dwBt"></h4><div id="dwB"></div></div><div class="card"><h4>Tendencia mensual (Dim_Fecha)</h4><div class="fig" id="dwT"></div></div></div>
+  <pre class="term" id="dwS"></pre>${sample('Tabla de hechos de muestra generada en el navegador; las tablas y dimensiones siguen el modelo del proyecto.')}</div>`,
+  init:root=>{const MES=['Ene','Feb','Mar','Abr','May','Jun'];
+  const F=samarFacts();
+  const DIM={suc:['Dim_Sucursal','sucursal'],cat:['Dim_Producto','categoria'],ven:['Dim_Vendedor','vendedor'],cli:['Dim_Cliente','tipo_cliente'],m:['Dim_Fecha','mes']};
+  let dim='suc',per='S',me='neto';
+  const rows=()=>F.filter(x=>per==='S'||(per==='T1'?x.m<=3:x.m>3));
+  const draw=()=>{const el=$('#dwStar',root),W=wOf(el),H=230,cx=W/2,cy=H/2,keys=Object.keys(DIM),R=[W*.36,88];
+   const pos=keys.map((k,i)=>{const a=-Math.PI/2+i*2*Math.PI/keys.length;return [k,cx+R[0]*Math.cos(a),cy+R[1]*Math.sin(a)]});
+   const bw=Math.min(120,W*.27);
+   el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Modelo estrella">${pos.map(p=>`<line x1="${cx}" y1="${cy}" x2="${p[1]}" y2="${p[2]}" stroke="${p[0]===dim?'var(--red)':'var(--line)'}" stroke-width="${p[0]===dim?3:1.5}"/>`).join('')}
+    <rect x="${cx-bw/2-8}" y="${cy-22}" width="${bw+16}" height="44" fill="var(--ink)"/><text x="${cx}" y="${cy-3}" text-anchor="middle" style="fill:var(--bg);font-weight:700;font-size:12px">FACT_VENTAS</text><text x="${cx}" y="${cy+13}" text-anchor="middle" style="fill:var(--bg);font-size:11px">_CATEGORIA</text>
+    ${pos.map(p=>`<g data-d="${p[0]}" style="cursor:pointer" tabindex="0" role="button" aria-label="${DIM[p[0]][0]}"><rect x="${p[1]-bw/2}" y="${p[2]-15}" width="${bw}" height="30" fill="${p[0]===dim?'var(--red)':'var(--bg)'}" stroke="${p[0]===dim?'var(--red)':'var(--ink)'}"/><text x="${p[1]}" y="${p[2]+4}" text-anchor="middle" style="font-size:12px;font-weight:600;fill:${p[0]===dim?'#fff':'var(--ink)'}">${DIM[p[0]][0]}</text></g>`).join('')}</svg>`;
+   const R0=rows(),g={};R0.forEach(x=>{const k=dim==='m'?MES[x.m-1]:x[dim];g[k]=(g[k]||0)+x[me]});
+   const L=Object.entries(g);if(dim!=='m')L.sort((a,b)=>b[1]-a[1]);const mx=Math.max(...L.map(x=>x[1])),tot=R0.reduce((s,x)=>s+x[me],0),neto=R0.reduce((s,x)=>s+x.neto,0);
+   const money=v=>me==='neto'?'$'+fmt(v/1e6*10)/10+' M':fmt(v);
+   $('#dwK',root).innerHTML=kpi(me==='neto'?'Total neto':'Unidades',me==='neto'?'$'+dec(tot/1e6)+' M':fmt(tot))+kpi('Transacciones',fmt(R0.length))+kpi('Ticket promedio','$'+fmt(neto/R0.length))+kpi('Líder',esc(L.slice().sort((a,b)=>b[1]-a[1])[0][0]));
+   $('#dwBt',root).textContent=`${me==='neto'?'Total neto':'Unidades'} por ${DIM[dim][0]}`;
+   $('#dwB',root).innerHTML=L.map((x,i)=>bar(esc(x[0]),x[1]/mx*100,me==='neto'?'$'+dec(x[1]/1e6)+' M':fmt(x[1]),dim!=='m'&&i===0?'hot':'')).join('');
+   const tl=$('#dwT',root),TW=wOf(tl),TH=170,ms=MES.map((_,i)=>i+1).filter(m=>per==='S'||(per==='T1'?m<=3:m>3)),vals=ms.map(m=>F.filter(x=>x.m===m).reduce((s,x)=>s+x[me],0)),vm=Math.max(...vals)*1.15,pl=46,pr=12,pt=14,pb=26,X=i=>pl+(ms.length===1?0:i/(ms.length-1))*(TW-pl-pr),Y=v=>pt+(1-v/vm)*(TH-pt-pb);
+   tl.innerHTML=`<svg width="${TW}" height="${TH}" viewBox="0 0 ${TW} ${TH}" role="img" aria-label="Tendencia mensual">${[0,.5,1].map(f=>`<line x1="${pl}" x2="${TW-pr}" y1="${Y(vm*f)}" y2="${Y(vm*f)}" stroke="var(--line)"/><text x="${pl-6}" y="${Y(vm*f)+4}" text-anchor="end" style="font-size:11px;fill:var(--mute)">${me==='neto'?dec(vm*f/1e6,0)+'M':fmt(vm*f)}</text>`).join('')}<path d="M${ms.map((_,i)=>X(i)+' '+Y(vals[i])).join(' L')} L${X(ms.length-1)} ${Y(0)} L${X(0)} ${Y(0)}Z" fill="var(--ink)" opacity=".12"/><polyline points="${ms.map((_,i)=>X(i)+','+Y(vals[i])).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>${ms.map((m,i)=>`<circle cx="${X(i)}" cy="${Y(vals[i])}" r="4" fill="var(--red)"/><text x="${X(i)}" y="${TH-8}" text-anchor="middle" style="font-size:12px">${MES[m-1]}</text>`).join('')}</svg>`;
+   const c=DIM[dim];$('#dwS',root).innerHTML=`<span class="m">-- consulta generada</span>\n<span class="k">SELECT</span> d.${c[1]}, <span class="k">SUM</span>(f.${me==='neto'?'total_neto':'cantidad'}) <span class="k">AS</span> ${me==='neto'?'total_neto':'unidades'}\n<span class="k">FROM</span> FACT_VENTAS_CATEGORIA f\n<span class="k">JOIN</span> ${c[0]} d <span class="k">ON</span> d.id = f.id_${c[0].slice(4).toLowerCase()}${per==='S'||dim==='m'?'':`\n<span class="k">JOIN</span> Dim_Fecha t <span class="k">ON</span> t.id = f.id_fecha`}${per==='S'?'':`\n<span class="k">WHERE</span> ${dim==='m'?'d':'t'}.mes <span class="k">BETWEEN</span> ${per==='T1'?'1 AND 3':'4 AND 6'}`}\n<span class="k">GROUP BY</span> d.${c[1]} <span class="k">ORDER BY</span> 2 <span class="k">DESC</span>;\n<span class="o">${L.length} filas · ${fmt(R0.length)} hechos agregados</span>`};
+  root.addEventListener('click',e=>{const g=e.target.closest('[data-d]');if(g){dim=g.dataset.d;draw();return}const s=e.target.closest('#dwP button,#dwM button');if(s){if(s.parentElement.id==='dwP')per=s.dataset.v;else me=s.dataset.v;setSeg(root,s.parentElement.id,s.dataset.v);draw()}});
+  root.addEventListener('keydown',e=>{const g=e.target.closest('[data-d]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();dim=g.dataset.d;draw()}});
+  draw();return draw;}
+};
+
+/* ---------- Nestlé Big Data ---------- */
+D['big-data-nestle']={
+ html:()=>`<div class="demo"><div class="acts" style="align-items:center"><span class="lbl">Escenario</span>${seg('bdSc',[['normal','Día normal'],['peak','Peak de ventas'],['err','Fuente con errores']],'normal')}</div>
+  <div class="kpis" id="bdK"></div>
+  <div class="two"><div class="card"><h4>Batch: lote diario de 5.000 registros</h4><div class="lane" id="bdLane">${['Cloud Storage','Data Fusion (Wrangler)','BigQuery'].map((s,i)=>`<div class="stage"><b>${s}</b>${['CSV y JSON','limpieza y parseo','tabla final'][i]}<i class="pg"></i></div>`).join('')}</div>
+   <button class="btn" type="button" id="bdBatch">Procesar lote</button><div id="bdBR" style="margin-top:10px"></div></div>
+  <div class="card"><h4>Streaming: Pub/Sub → Dataflow, ventanas de 2 min</h4><div class="lane">${['Pub/Sub','Dataflow','BigQuery'].map((s,i)=>`<div class="stage" data-st="${i}"><b>${s}</b>${['eventos','ventanas 2 min','inserción continua'][i]}</div>`).join('')}</div>
+   <div class="acts"><button class="btn" type="button" id="bdGo">Iniciar flujo</button><button class="btn ghost" type="button" id="bdWin">+1 ventana</button></div>
+   <div class="cols" id="bdC" style="margin-top:10px" aria-label="Eventos por ventana"></div><div class="note" style="margin-top:4px">Negro: válidos. Rojo: descartados. Borde rojo: ventana con anomalía.</div></div></div>
+  <pre class="term" id="bdLog" aria-live="off"></pre>${sample('Eventos simulados en el navegador con el mismo esquema del dataset (estado, producto, canal, cantidad, precio, ingresos). Latencias ilustrativas a escala acelerada.')}</div>`,
+ init:root=>{const SC={normal:{v:120,e:.06,s:.03},peak:{v:210,e:.05,s:.07},err:{v:120,e:.22,s:.03}};let sc='normal',r=rng(5),on=false,W=[],L=[],tot={n:0,ok:0,bad:0,an:0},lat=[],batch=null,stT=null;
+  const ts=()=>{const d=new Date();return d.toTimeString().slice(0,8)};
+  const log=(cls,t)=>{L.unshift(`<span class="m">${ts()}</span> <span class="${cls}">${t}</span>`);L=L.slice(0,40);$('#bdLog',root).innerHTML=L.join('\n')};
+  const kp=()=>{const pv=tot.n?tot.ok/tot.n*100:0,ml=lat.length?lat.reduce((a,b)=>a+b,0)/lat.length:0;$('#bdK',root).innerHTML=kpi('Eventos en streaming',fmt(tot.n))+kpi('Registros válidos',dec(pv,0)+'%',fmt(tot.bad)+' descartados',pv&&pv<85?'alert':'')+kpi('Anomalías',tot.an,'z > 2,5',tot.an?'alert':'')+kpi('Latencia streaming',ml?dec(ml)+' s':'—','batch: '+(batch?batch.lat+' min':'—'))};
+  const cols=()=>{const mx=Math.max(1,...W.map(w=>w.n));$('#bdC',root).innerHTML=W.map(w=>`<div class="${w.an?'an':''}" title="${w.n} eventos"><i class="v" style="height:${w.ok/mx*100}%"></i><i class="x" style="height:${w.bad/mx*100}%"></i></div>`).join('')||'<span class="note">Sin ventanas todavía.</span>'};
+  const win=()=>{const c=SC[sc],n=Math.max(20,Math.round(c.v+gauss(r)*c.v*.12)),bad=Math.round(n*c.e*(.7+r()*.6)),ok=n-bad;let rev=ok*(9+gauss(r)*.8);const spike=r()<c.s*4;if(spike)rev*=1.9;
+   const revs=W.map(w=>w.rev),mu=revs.length?revs.reduce((a,b)=>a+b,0)/revs.length:rev,sd=revs.length>3?Math.sqrt(revs.reduce((a,b)=>a+(b-mu)**2,0)/revs.length):Infinity,z=(rev-mu)/sd,an=revs.length>3&&Math.abs(z)>2.5;
+   W.push({n,ok,bad,rev,an});if(W.length>18)W.shift();tot.n+=n;tot.ok+=ok;tot.bad+=bad;if(an)tot.an++;const l=2+r()*3+(sc==='peak'?1.5:0);lat.push(l);if(lat.length>20)lat.shift();
+   $$('[data-st]',root).forEach((s,i)=>{s.classList.add('on');later(()=>s.classList.remove('on'),150+i*120)});
+   log(an?'e':'o',`ventana #${tot.n?W.length:0}: ${n} eventos, ${bad} descartados, US$ ${fmt(rev)}${an?`  ALERTA anomalía z=${dec(z)}`:''}`);if(bad/n>.15)log('e',`calidad: ${dec(bad/n*100,0)}% de registros inválidos en la ventana`);cols();kp()};
+  const runBatch=()=>{const c=SC[sc],st=$$('#bdLane .stage',root);$('#bdBatch',root).disabled=true;st.forEach(s=>{s.classList.remove('on');$('.pg',s).style.width='0'});let i=0;
+   const step=()=>{if(i>0)st[i-1].classList.remove('on');if(i>=3){const bad=Math.round(5000*c.e*(.9+r()*.2)),f=Math.round(bad*.5),t=Math.round(bad*.35),nu=bad-f-t;batch={ok:5000-bad,bad,f,t,nu,lat:14+Math.round(r()*8)+(sc==='peak'?6:0)};
+     $('#bdBR',root).innerHTML=`<div class="bar" style="height:22px" aria-label="Válidos contra descartados"><i style="width:${batch.ok/50}%"></i><i class="hot" style="width:${batch.bad/50}%"></i></div><div class="row" style="margin-top:8px"><span>Válidos</span><span></span><b>${fmt(batch.ok)}</b></div>${bar('Fecha inválida',f/Math.max(1,bad)*100,fmt(f),'hot')}${bar('Tipo de dato',t/Math.max(1,bad)*100,fmt(t),'hot')}${bar('Campo nulo',nu/Math.max(1,bad)*100,fmt(nu),'hot')}`;
+     log('k',`batch: ${fmt(batch.ok)} filas cargadas en BigQuery, ${fmt(bad)} descartadas, ${batch.lat} min de proceso`);$('#bdBatch',root).disabled=false;kp();return}
+    st[i].classList.add('on');$('.pg',st[i]).style.width='100%';i++;later(step,600)};step()};
+  const go=()=>{on=!on;if(stT){clearInterval(stT);stT=null}if(on)stT=every(win,900);$('#bdGo',root).textContent=on?'Pausar':'Continuar'};
+  root.addEventListener('click',e=>{const s=e.target.closest('#bdSc button');if(s){sc=s.dataset.v;setSeg(root,'bdSc',sc);log('k',`escenario: ${s.textContent}`);return}
+   if(e.target.id==='bdBatch')runBatch();if(e.target.id==='bdGo')go();if(e.target.id==='bdWin')win()});
+  for(let i=0;i<8;i++)win();log('k','flujo listo: 8 ventanas precargadas');kp();}
+};
+
+/* ---------- QA MADAAX ---------- */
+D['qa-madaax']={
+ html:()=>`<div class="demo"><div class="two" style="align-items:stretch"><div class="card"><h4>Semáforo de liberación</h4><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="lights" id="qaL"><i class="r"></i><i class="a"></i><i class="g"></i></div><div id="qaV"></div></div><div class="kpis" id="qaK" style="margin-top:12px"></div></div>
+  <div class="card"><h4>Rendimiento: tiempo de respuesta p95 frente a usuarios</h4><div class="fig" id="qaP"></div><div class="acts" style="margin-top:6px">${seg('qaU',[['10','10'],['20','20'],['30','30'],['40','40 usuarios']],'20')}</div></div></div>
+  <div class="card"><h4>Defectos por severidad</h4><div id="qaS"></div></div>
+  <div class="card"><h4>Tablero de defectos: toca una tarjeta para avanzar su estado</h4><div class="kan" id="qaB"></div>
+   <div class="acts" style="margin-top:10px"><button class="btn ghost" type="button" data-a="crit">Corregir críticos</button><button class="btn ghost" type="button" data-a="reg">Regresión OK (cerrar en corrección)</button><button class="btn ghost" type="button" data-a="fail">Regresión falla en D-04</button><button class="btn ghost" type="button" data-a="rst">Restablecer</button></div></div>
+  ${sample('Defectos de muestra con la estructura del informe del proyecto (módulo, severidad, estado). La curva de rendimiento es ilustrativa; la meta de 2 s con 20 usuarios sí es del plan de pruebas.')}</div>`,
+ init:root=>{const BASE=[['D-01','Productos','Crítica','Abierto','Acepta códigos de más de 3 caracteres'],['D-02','Stock','Alta','En corrección','Stock negativo tras salida'],['D-03','Búsqueda','Media','Cerrado','Distingue mayúsculas'],['D-04','Seguridad','Crítica','Cerrado','Rol consulta accede a edición'],['D-05','Movimientos','Alta','Cerrado','Historial sin fecha'],['D-06','Productos','Baja','Abierto','Mensaje de error poco claro'],['D-07','Categorías','Media','En corrección','Guarda producto sin categoría'],['D-08','Búsqueda','Baja','Cerrado','Orden inconsistente'],['D-09','Stock','Media','Cerrado','Redondeo en totales'],['D-10','Seguridad','Alta','Abierto','Sesión no expira']];
+  let DF,u=20;const EST=['Abierto','En corrección','Cerrado'],SEV=['Crítica','Alta','Media','Baja'];const reset=()=>{DF=BASE.map(d=>d.slice())};
+  const p95=x=>0.35+0.035*x+Math.max(0,x-22)**2*0.004;
+  const draw=()=>{const crit=DF.filter(d=>d[2]==='Crítica'&&d[3]!=='Cerrado').length,high=DF.filter(d=>d[2]==='Alta'&&d[3]!=='Cerrado').length,cl=DF.filter(d=>d[3]==='Cerrado').length,t=p95(u);
+   const st=crit>0||t>2.5?'r':(high>0||t>2)?'a':'g';$$('#qaL i',root).forEach(i=>i.classList.toggle('on',i.classList.contains(st)));
+   $('#qaV',root).innerHTML=`<div class="lbl">Decisión</div><div style="font:700 22px 'Inter Tight',sans-serif">${st==='r'?'No liberar':st==='a'?'Liberar con riesgo aceptado':'Liberable'}</div><div class="note" style="margin:2px 0 0">${st==='r'?(crit?crit+' crítico(s) abierto(s)':'rendimiento fuera de meta'):st==='a'?(high?high+' alta(s) abierta(s)':'p95 sobre 2 s'):'Sin críticos ni altas abiertas y p95 en meta'}</div>`;
+   $('#qaK',root).innerHTML=kpi('Abiertos',DF.length-cl)+kpi('Cerrados',Math.round(cl/DF.length*100)+'%','',cl===DF.length?'good':'')+kpi('Críticos abiertos',crit,'',crit?'alert':'good')+kpi('p95 con '+u,dec(t,2)+' s','meta 2 s',t>2?'alert':'good');
+   $('#qaS',root).innerHTML=SEV.map(s=>{const a=DF.filter(d=>d[2]===s),n=a.length||1;return `<div class="row"><span>${s}</span><div class="bar" style="height:20px">${EST.map((e,i)=>{const c=a.filter(d=>d[3]===e).length;return c?`<i class="${i===0?'hot':i===1?'lite':''}" style="width:${c/4*100}%" title="${e}: ${c}"></i>`:''}).join('')}</div><b>${a.filter(d=>d[3]!=='Cerrado').length} abiertos de ${a.length}</b></div>`}).join('')+`<div class="key"><span><i class="dot" style="background:var(--red)"></i>Abierto</span><span><i class="dot" style="background:var(--mute)"></i>En corrección</span><span><i class="dot"></i>Cerrado</span></div>`;
+   $('#qaB',root).innerHTML=EST.map(e=>{const a=DF.filter(d=>d[3]===e);return `<div><h5><span>${e}</span><span>${a.length}</span></h5>${a.map(d=>`<button type="button" class="dcard s-${d[2]}" data-id="${d[0]}"><b>${d[0]}</b> · ${d[1]}<br>${esc(d[4])}</button>`).join('')}</div>`}).join('');
+   const el=$('#qaP',root),Wd=wOf(el),H=180,pl=38,pr=12,pt=12,pb=26,X=x=>pl+(x-1)/39*(Wd-pl-pr),Y=y=>pt+(1-y/4)*(H-pt-pb);let pts=[];for(let x=1;x<=40;x++)pts.push(X(x)+','+Y(Math.min(4,p95(x))));
+   el.innerHTML=`<svg width="${Wd}" height="${H}" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Curva de rendimiento">${[0,1,2,3,4].map(y=>`<line x1="${pl}" x2="${Wd-pr}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)"/><text x="${pl-6}" y="${Y(y)+4}" text-anchor="end" style="font-size:11px;fill:var(--mute)">${y}s</text>`).join('')}<rect x="${pl}" y="${Y(4)}" width="${Wd-pl-pr}" height="${Y(2)-Y(4)}" fill="var(--red)" opacity=".08"/><line x1="${pl}" x2="${Wd-pr}" y1="${Y(2)}" y2="${Y(2)}" stroke="var(--red)" stroke-dasharray="5 4" stroke-width="1.5"/><text class="halo" x="${Wd-pr}" y="${Y(2)-6}" text-anchor="end" style="fill:var(--red);font-weight:600">meta 2 s</text><polyline points="${pts.join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2.5"/><line x1="${X(u)}" x2="${X(u)}" y1="${pt}" y2="${H-pb}" stroke="var(--mute)" stroke-dasharray="3 3"/><circle cx="${X(u)}" cy="${Y(Math.min(4,t))}" r="6" fill="${t>2?'var(--red)':'var(--ok)'}"/>${[1,10,20,30,40].map(x=>`<text x="${X(x)}" y="${H-8}" text-anchor="middle" style="font-size:11px;fill:var(--mute)">${x}</text>`).join('')}</svg>`};
+  root.addEventListener('click',e=>{const c=e.target.closest('.dcard');if(c){const d=DF.find(x=>x[0]===c.dataset.id);d[3]=EST[(EST.indexOf(d[3])+1)%3];draw();return}
+   const s=e.target.closest('#qaU button');if(s){u=+s.dataset.v;setSeg(root,'qaU',s.dataset.v);draw();return}
+   const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;if(k==='crit')DF.forEach(d=>{if(d[2]==='Crítica'&&d[3]==='Abierto')d[3]='En corrección'});if(k==='reg')DF.forEach(d=>{if(d[3]==='En corrección')d[3]='Cerrado'});if(k==='fail')DF.find(d=>d[0]==='D-04')[3]='Abierto';if(k==='rst'){reset();u=20;setSeg(root,'qaU','20')}draw()});
+  reset();draw();return draw;}
+};
+
+/* ---------- Pet Amigos ---------- */
+D['pet-amigos']={
+ html:()=>`<div class="demo"><div class="acts" style="align-items:center"><span class="lbl">Probar escenario de pago</span><div class="acts" id="paS">${['Aprobado','Rechazado','Tiempo agotado','Usuario anula'].map((s,i)=>`<button class="btn ${i?'ghost':''}" type="button" data-i="${i}">${s}</button>`).join('')}</div></div>
+  <div class="card"><h4>Vista de integración: componentes y mensajes</h4><div class="fig" id="paD"></div></div>
+  <div class="two"><div class="card"><h4>Estado resultante</h4><div class="kpis" id="paK"></div><p class="note" id="paQ"></p></div><pre class="term" id="paLog" style="max-height:240px"></pre></div>
+  ${sample('Secuencias simplificadas a partir del documento de arquitectura y del flujo de pago Webpay usado en el proyecto; tiempos ilustrativos.')}</div>`,
+ init:root=>{const N={nav:['Navegador',0,.05],dj:['Django (tienda)',.5,.5],db:['Base de datos',.15,.97],wp:['Transbank Webpay',1,.05],ml:['Correo',.85,.97]};
+  const SQ=[
+   {f:[['nav','dj','POST /checkout'],['dj','db','reserva stock'],['dj','wp','crear transacción'],['wp','nav','formulario de pago'],['nav','wp','paga con tarjeta'],['wp','dj','retorno con token'],['dj','wp','confirmar (commit)'],['wp','dj','AUTHORIZED'],['dj','db','descuenta stock, pedido pagado'],['dj','ml','envía confirmación']],k:['Pagado','Descontado','Cobrado'],q:'Disponibilidad y trazabilidad: el pedido queda registrado de punta a punta.'},
+   {f:[['nav','dj','POST /checkout'],['dj','db','reserva stock'],['dj','wp','crear transacción'],['wp','nav','formulario de pago'],['nav','wp','paga con tarjeta'],['wp','dj','REJECTED',1],['dj','db','libera stock reservado'],['dj','nav','vuelve al checkout con mensaje']],k:['Rechazado','Liberado','Sin cobro'],q:'Integridad del inventario: un pago rechazado no deja stock bloqueado.'},
+   {f:[['nav','dj','POST /checkout'],['dj','db','reserva stock'],['dj','wp','crear transacción'],['wp','nav','formulario de pago'],['nav','wp','paga con tarjeta'],['wp','dj','retorno con token'],['dj','wp','confirmar: sin respuesta',1],['dj','wp','consultar estado'],['wp','dj','estado: autorizado'],['dj','db','pedido pagado, sin doble cobro']],k:['Pagado','Descontado','Un solo cobro'],q:'Confiabilidad ante fallas externas: se consulta el estado antes de reintentar.'},
+   {f:[['nav','dj','POST /checkout'],['dj','db','reserva stock'],['dj','wp','crear transacción'],['wp','nav','formulario de pago'],['nav','wp','anula el pago',1],['wp','dj','retorno sin pago',1],['dj','db','cancela pedido, conserva carrito']],k:['Cancelado','Liberado','Sin cobro'],q:'Usabilidad: el cliente puede volver a intentar sin rearmar su carrito.'}];
+  let sc=0,step=-1,run=null,L=[];
+  const draw=()=>{const el=$('#paD',root),W=wOf(el),H=Math.max(240,Math.round(W*.46)),bw=Math.min(150,W*.26),bh=40,P=k=>[N[k][1]*(W-bw)+bw/2,N[k][2]*(H-bh-20)+bh/2+10];
+   const f=SQ[sc].f,edges=[['nav','dj'],['dj','db'],['dj','wp'],['wp','nav'],['dj','ml']];
+   const cur=step>=0&&step<f.length?f[step]:null;
+   let s=edges.map(e=>{const a=P(e[0]),b=P(e[1]),act=cur&&((cur[0]===e[0]&&cur[1]===e[1])||(cur[0]===e[1]&&cur[1]===e[0]));const used=f.slice(0,step+1).some(x=>(x[0]===e[0]&&x[1]===e[1])||(x[0]===e[1]&&x[1]===e[0]));return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${act?(cur[3]?'var(--red)':'var(--ink)'):used?'var(--mute)':'var(--line)'}" stroke-width="${act?4:2}" ${e[0]==='wp'&&e[1]==='nav'?'stroke-dasharray="6 5"':''}/>`}).join('');
+   let dot='';if(cur){const a=P(cur[0]),b=P(cur[1]);dot=`<circle r="8" fill="${cur[3]?'var(--red)':'var(--ink)'}"><animateMotion dur="0.7s" fill="freeze" path="M${a[0]},${a[1]} L${b[0]},${b[1]}"/></circle>`}s+=dot;
+   s+=Object.keys(N).map(k=>{const p=P(k),hit=cur&&(cur[0]===k||cur[1]===k);return `<rect x="${p[0]-bw/2}" y="${p[1]-bh/2}" width="${bw}" height="${bh}" fill="${hit?'var(--ink)':'var(--bg)'}" stroke="var(--ink)" stroke-width="1.5"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" style="font-weight:600;font-size:${W<420?11:13}px;fill:${hit?'var(--bg)':'var(--ink)'}">${N[k][0]}</text>`}).join('');
+   if(cur){const a=P(cur[0]),b=P(cur[1]),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;s+=`<text class="halo" x="${mx}" y="${my-10}" text-anchor="middle" style="font-weight:700;fill:${cur[3]?'var(--red)':'var(--ink)'}">${esc(cur[2])}</text>`}
+   el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Diagrama de integración">${s}</svg>`};
+  const fin=()=>{const k=SQ[sc].k;$('#paK',root).innerHTML=kpi('Pedido',k[0],'',sc===0||sc===2?'good':'alert')+kpi('Stock',k[1])+kpi('Cobro',k[2]);$('#paQ',root).innerHTML=`<b>Atributo de calidad (ATAM):</b> ${SQ[sc].q}`};
+  const play=i=>{sc=i;step=-1;L=[];$$('#paS .btn',root).forEach((b,j)=>b.classList.toggle('ghost',j!==i));$('#paK',root).innerHTML='';$('#paQ',root).textContent='';if(run)clearInterval(run);let t=0;
+   run=every(()=>{step++;const f=SQ[sc].f;if(step>=f.length){clearInterval(run);step=f.length;draw();fin();L.push('<span class="k">fin del escenario</span>');$('#paLog',root).innerHTML=L.join('\n');return}
+    const x=f[step];t+=x[3]?3000:120+Math.round(Math.random()*300);L.push(`<span class="m">+${(t/1000).toFixed(2)}s</span> ${N[x[0]][0]} → ${N[x[1]][0]}: <span class="${x[3]?'e':'o'}">${esc(x[2])}</span>`);$('#paLog',root).innerHTML=L.join('\n');draw()},900)};
+  root.addEventListener('click',e=>{const b=e.target.closest('#paS [data-i]');if(b)play(+b.dataset.i)});
+  draw();play(0);return draw;}
+};
+
+/* ---------- CRISP-DM ---------- */
+const RET={
+ html:()=>`<div class="demo"><div class="card"><h4>Hallazgo real: las variables externas casi no explican las ventas semanales</h4>
+  <div class="two"><div class="fig" id="cmSc"></div><div><div class="acts" style="margin-bottom:10px">${seg('cmR',[['t','Temperatura'],['m','Regresión múltiple']],'t')}</div><div id="cmE"></div></div></div></div>
+  <div class="card"><h4>Riesgo crediticio: mueve el umbral y mira qué se gana y qué se pierde</h4>
+  <div class="acts" style="margin-bottom:8px">${seg('cmP',[['0.35','Conservador'],['0.5','Equilibrado'],['0.65','Permisivo']],'0.5')}</div>
+  <div class="ctl"><label for="cmU"><span>Umbral para marcar "riesgo malo"<output id="cmUo">0,50</output></span><input type="range" id="cmU" min="0.1" max="0.9" step="0.01" value="0.5"></label></div>
+  <div class="two" style="margin-top:8px"><div class="fig" id="cmH"></div><div id="cmM"></div></div></div>
+  ${sample('Los valores de R² (0,0051 y 0,0174) provienen del notebook del proyecto. Los puntos del gráfico y las distribuciones de puntaje son de muestra para ilustrar.')}</div>`,
+ init:root=>{const r=rng(21),PTS=[];for(let i=0;i<90;i++){const t=25+r()*70;PTS.push([t,1.05+gauss(r)*.28+(t-60)*.0006])}
+  const G=[],B=[];for(let i=0;i<300;i++)G.push(clamp(.3+gauss(r)*.14,0,1));for(let i=0;i<100;i++)B.push(clamp(.62+gauss(r)*.15,0,1));
+  let reg='t',th=.5;
+  const draw=()=>{const el=$('#cmSc',root),W=wOf(el),H=200,pl=40,pr=10,pt=10,pb=28,X=t=>pl+(t-20)/80*(W-pl-pr),Y=v=>pt+(1-(v-.3)/1.6)*(H-pt-pb);
+   el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Dispersión de ventas contra temperatura">${[.5,1,1.5].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" style="font-size:11px;fill:var(--mute)">${dec(v)}M</text>`).join('')}${PTS.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.5" fill="var(--ink)" opacity=".45"/>`).join('')}<line x1="${X(22)}" y1="${Y(1.03)}" x2="${X(98)}" y2="${Y(1.07)}" stroke="var(--red)" stroke-width="3"/><text class="halo" x="${X(97)}" y="${Y(1.07)-10}" text-anchor="end" style="fill:var(--red);font-weight:700">recta casi plana</text>${[30,50,70,90].map(t=>`<text x="${X(t)}" y="${H-8}" text-anchor="middle" style="font-size:11px;fill:var(--mute)">${t}°F</text>`).join('')}</svg>`;
+   const v=reg==='t'?.0051:.0174;
+   $('#cmE',root).innerHTML=`<div class="kpis" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">${kpi('R² obtenido',dec(v,4),reg==='t'?'solo temperatura':'temperatura, combustible, IPC, desempleo, feriados','alert')}${kpi('Variación sin explicar',dec((1-v)*100,1)+'%')}</div><div class="lbl" style="margin-top:12px">Variación de ventas explicada</div><div class="bar" style="height:26px;margin-top:4px"><i class="hot" style="width:${Math.max(1.2,v*100)}%"></i></div><p class="note">Conclusión del equipo: el problema no era el algoritmo, sino que faltaban variables propias del negocio (promociones, stock, precios).</p>`;
+   const hl=$('#cmH',root),HW=wOf(hl),HH=180,bins=20,hg=Array(bins).fill(0),hb=Array(bins).fill(0);G.forEach(x=>hg[Math.min(bins-1,Math.floor(x*bins))]++);B.forEach(x=>hb[Math.min(bins-1,Math.floor(x*bins))]++);const mx=Math.max(...hg,...hb),bw=(HW-20)/bins,HY=c=>(HH-26)*(1-c/mx)+4;
+   hl.innerHTML=`<svg width="${HW}" height="${HH}" viewBox="0 0 ${HW} ${HH}" role="img" aria-label="Distribución de puntajes">${hg.map((c,i)=>`<rect x="${10+i*bw}" y="${HY(c)}" width="${bw-1}" height="${HH-22-HY(c)}" fill="var(--ink)" opacity=".35"/>`).join('')}${hb.map((c,i)=>`<rect x="${10+i*bw+bw*.25}" y="${HY(c)}" width="${bw*.5}" height="${HH-22-HY(c)}" fill="var(--red)"/>`).join('')}<line x1="${10+th*(HW-20)}" x2="${10+th*(HW-20)}" y1="0" y2="${HH-22}" stroke="var(--ink)" stroke-width="2.5"/><text class="halo" x="${10+th*(HW-20)+6}" y="14" style="font-weight:700">umbral</text><text x="10" y="${HH-6}" style="font-size:11px;fill:var(--mute)">puntaje 0</text><text x="${HW-10}" y="${HH-6}" text-anchor="end" style="font-size:11px;fill:var(--mute)">1</text></svg><div class="key" style="margin-top:2px"><span><i class="dot" style="opacity:.35"></i>Clientes buenos</span><span><i class="dot" style="background:var(--red)"></i>Clientes malos</span></div>`;
+   const tp=B.filter(x=>x>=th).length,fn=B.length-tp,fp=G.filter(x=>x>=th).length,tn=G.length-fp,prec=tp+fp?tp/(tp+fp):0,rec=tp/B.length;
+   $('#cmM',root).innerHTML=`<div class="kpis" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">${kpi('Malos detectados',tp,'de '+B.length)+kpi('Malos aprobados',fn,'pérdida potencial',fn>25?'alert':'')+kpi('Buenos rechazados',fp,'venta perdida',fp>40?'alert':'')+kpi('Buenos aprobados',tn,'de '+G.length,'good')}</div>${bar('Recall (malos)',rec*100,Math.round(rec*100)+'%')}${bar('Precisión',prec*100,Math.round(prec*100)+'%')}`};
+  const setTh=v=>{th=+v;$('#cmU',root).value=th;$('#cmUo',root).textContent=dec(th,2);draw()};
+  root.addEventListener('input',e=>{if(e.target.id==='cmU'){setSeg(root,'cmP','');setTh(e.target.value)}});
+  root.addEventListener('click',e=>{const s=e.target.closest('#cmP button,#cmR button');if(!s)return;if(s.parentElement.id==='cmR'){reg=s.dataset.v;setSeg(root,'cmR',reg);draw()}else{setSeg(root,'cmP',s.dataset.v);setTh(s.dataset.v)}});
+  draw();return draw;}
+};
+
+/* ---------- Ciencia de datos: vista weatherAUS (cifras reales del notebook) ---------- */
+const AUS={
+ html:()=>`<div class="demo">
+ <div class="kpis">${kpi('Registros','142.193','24 columnas')}${kpi('Estaciones','49','nov 2007 a jun 2017')}${kpi('Lluvia al día siguiente','22,4%','desbalance 78 / 22','alert')}${kpi('Anomalías detectadas','7.110','Isolation Forest, 5%')}</div>
+ <div class="card"><h4>Preparación de datos: recorre las etapas</h4>${seg('auP',[['nul','1. Faltantes'],['out','2. Atípicos'],['iso','3. Anomalías'],['bal','4. Desbalance']],'nul')}<div id="auPV" style="margin-top:12px"></div></div>
+ <div class="two"><div class="card"><h4>Selección de variables: correlación con la lluvia de mañana (RISK_MM)</h4><div id="auC"></div></div>
+  <div class="card"><h4>Clasificación: elige un modelo</h4><div class="acts" id="auM"></div><div id="auMV" style="margin-top:10px"></div></div></div>
+ <div class="two"><div class="card"><h4>Matriz de confusión · Gradient Boosting (umbral 0,35)</h4><div id="auCM"></div></div>
+  <div class="card"><h4>Criterios de éxito fijados antes de modelar</h4><div id="auCE"></div></div></div>
+ <div class="card"><h4>No supervisado: 4 perfiles climáticos (K-Means, k = 4)</h4><div id="auK" class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(12em,1fr))"></div><p class="note">Silhouette 0,18: los grupos tienen sentido climático, pero se superponen bastante.</p></div>
+ ${sample('Todas las cifras de esta vista provienen del notebook de Minería de Datos (BIY7121, Antonio Mora y Matías Abarca). Solo la forma de explorarlas es nueva.')}</div>`,
+ init:root=>{
+  const NUL=[['Sunshine',47.69],['Evaporation',42.79],['Cloud3pm',40.15],['Cloud9am',37.74],['Pressure9am',9.86],['Pressure3pm',9.83],['WindDir9am',7.04],['WindGustDir',6.56],['WindGustSpeed',6.52],['WindDir3pm',2.66],['Humidity3pm',2.54],['Temp3pm',1.92]];
+  const OUT=[['Rainfall',25228,17.92],['RISK_MM',25573,17.98],['WindGustSpeed',3006,2.26],['Humidity9am',1419,1.01],['Pressure9am',1174,.92],['MaxTemp',459,.32],['MinTemp',62,.04]];
+  const ISO=[['Lluvia del día (mm)',1.6,16.5],['Lluvia mañana (mm)',1.62,16.36],['Humedad 3pm (%)',50.68,66.63],['Ráfaga de viento (km/h)',39.14,55.29],['Presión 9am (hPa)',1018.11,1008.35]];
+  const COR=[['Humedad 3pm',.313],['Lluvia del día',.309],['Nubosidad 3pm*',.235],['Nubosidad 9am*',.198],['Humedad 9am',.172],['Ráfaga de viento',.163],['Presión 9am',-.164],['Presión 3pm',-.164],['Horas de sol*',-.295]];
+  const MOD=[['lr','Regresión logística',.7878,.7642,.5181,.6176],['dt','Árbol de decisión',.7725,.7482,.4951,.5959],['rf','Random Forest',.7944,.7401,.5297,.6175],['gb','Gradient Boosting (0,35)',.8477,.6405,.6668,.6534]];
+  const KM=[['Interior árido',32.74,.58,37.85,1013.05],['Costa tropical norte',24.10,.55,47.72,1018.68],['Costa templada sureste',19.01,10.28,70.15,1010.68],['Montaña / Tasmania',16.38,1.02,58.19,1023.73]];
+  let st='nul',mo='gb';
+  const stage=()=>{const v=$('#auPV',root);
+   if(st==='nul')v.innerHTML=NUL.map(n=>bar(n[0],n[1]/50*100,dec(n[1],1)+'%',n[1]>30?'hot':'lite')).join('')+`<p class="note">Rojo: sobre el umbral de 30%. Sunshine, Evaporation y las dos de nubosidad se descartaron del modelo (no todas las estaciones las miden); el resto se imputó con mediana o moda.</p>`;
+   if(st==='out')v.innerHTML=OUT.map(o=>bar(o[0],o[2]/20*100,`${fmt(o[1])} (${dec(o[2],2)}%)`,o[2]>10?'hot':'lite')).join('')+`<p class="note">Método IQR. En lluvia y viento se usó un IQR adaptativo: piso en 0 y techo en el percentil 99. Ejemplo: Rainfall máximo 371 mm → 37,4 mm, sin eliminar filas.</p>`;
+   if(st==='iso')v.innerHTML=`<div class="row" style="font-weight:600"><span></span><span class="lbl">Días normales (gris) frente a anómalos (rojo)</span><b></b></div>`+ISO.map(i=>{const mx=Math.max(i[1],i[2]),mn=i[0].startsWith('Presión')?1000:0;return `<div class="row"><span>${i[0]}</span><div><div class="bar"><i class="lite" style="width:${(i[1]-mn)/(mx-mn)*100}%"></i></div><div class="bar" style="margin-top:3px"><i class="hot" style="width:${(i[2]-mn)/(mx-mn)*100}%"></i></div></div><b>${dec(i[1],1)} → ${dec(i[2],1)}</b></div>`}).join('')+`<p class="note">Isolation Forest marcó 7.110 registros sin usar la variable objetivo. Tienen más lluvia, menos presión y más viento: tormentas y frentes reales, por eso se marcaron en vez de borrarse.</p>`;
+   if(st==='bal')v.innerHTML=`<div class="bar" style="height:30px"><i class="lite" style="width:77.6%"></i><i class="hot" style="width:22.4%"></i></div><div class="row"><span>No llueve 77,6%</span><span></span><b>Sí llueve 22,4%</b></div><div class="two" style="margin-top:10px">${kpi('Modelo trampa (siempre "no llueve")','77,6%','exactitud · detecta 0% de los días con lluvia','alert')}${kpi('Gradient Boosting','84,8%','exactitud · detecta 64,0% de los días con lluvia','good')}</div><p class="note">Por eso se usó class_weight="balanced" y, en Gradient Boosting, un umbral de 0,35 en vez de 0,5.</p>`};
+  const corr=()=>{$('#auC',root).innerHTML=COR.map(c=>`<div class="row"><span>${c[0]}</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:0"><div class="bar" style="justify-content:flex-end;border-right:0"><i class="hot" style="width:${c[1]<0?-c[1]/.35*100:0}%"></i></div><div class="bar" style="border-left:1px solid var(--ink)"><i style="width:${c[1]>0?c[1]/.35*100:0}%"></i></div></div><b>${c[1]>0?'+':''}${dec(c[1],3)}</b></div>`).join('')+`<p class="note">Negro: más humedad o lluvia hoy, más lluvia mañana. Rojo: más presión o sol, menos lluvia. *Variables descartadas por exceso de datos faltantes, pese a su correlación.</p>`};
+  const model=()=>{$('#auM',root).innerHTML=MOD.map(m=>`<button type="button" class="btn ${m[0]===mo?'':'ghost'}" data-m="${m[0]}" style="min-height:40px;font-size:14px">${m[1]}</button>`).join('');const m=MOD.find(x=>x[0]===mo);
+   $('#auMV',root).innerHTML=bar('Exactitud',m[2]*100,dec(m[2]*100,1)+'%',m[2]>=.8?'':'lite')+bar('Recall "sí llueve"',m[3]*100,dec(m[3]*100,1)+'%',m[3]>=.7?'':'lite')+bar('Precisión "sí llueve"',m[4]*100,dec(m[4]*100,1)+'%','lite')+bar('F1 "sí llueve"',m[5]*100,dec(m[5],3),'hot')+`<p style="margin:8px 0 0">Meta exactitud ≥ 80%: <span class="pill ${m[2]>=.8?'good':'bad'}">${m[2]>=.8?'cumple':'no cumple'}</span> · Meta recall ≥ 70%: <span class="pill ${m[3]>=.7?'good':'bad'}">${m[3]>=.7?'cumple':'no cumple'}</span></p><p class="note">Regresión de milímetros de lluvia: Random Forest R² 0,456 (RMSE 4,45 mm), frente a 0,320 de la regresión lineal.</p>`};
+  const cm=()=>{const c=[[20024,'Predijo seco y no llovió','good'],[2040,'Falsa alarma: predijo lluvia y no llovió','mid'],[2292,'Lluvia no detectada: el error más costoso','bad'],[4083,'Predijo lluvia y llovió','good']];
+   $('#auCM',root).innerHTML=`<div style="display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:stretch;font-size:13px"><span></span><span class="lbl" style="text-align:center">Predice: no</span><span class="lbl" style="text-align:center">Predice: sí</span><span class="lbl" style="writing-mode:vertical-rl;transform:rotate(180deg);text-align:center">Real: no</span>${[0,1].map(i=>`<div class="kpi" style="border-color:var(--${c[i][2]==='good'?'ok':c[i][2]==='bad'?'red':'amb'})"><b>${fmt(c[i][0])}</b><small>${c[i][1]}</small></div>`).join('')}<span class="lbl" style="writing-mode:vertical-rl;transform:rotate(180deg);text-align:center">Real: sí</span>${[2,3].map(i=>`<div class="kpi" style="border-color:var(--${c[i][2]==='good'?'ok':c[i][2]==='bad'?'red':'amb'})"><b>${fmt(c[i][0])}</b><small>${c[i][1]}</small></div>`).join('')}</div><p class="note">De cada 100 días con lluvia, el modelo avisa 64. Bajar más el umbral subiría esa cifra a cambio de más falsas alarmas.</p>`};
+  const ce=()=>{const S=[['K-Means',.1797],['Jerárquico',.1695],['GMM',-.0009]];
+   $('#auCE',root).innerHTML=`<table class="mini"><thead><tr><th>Criterio</th><th>Resultado</th><th>Estado</th></tr></thead><tbody><tr><td>CE-1: exactitud ≥ 80% y recall ≥ 70% en un mismo modelo</td><td>Gradient Boosting cumple exactitud; logística, árbol y Random Forest cumplen recall</td><td><span class="pill mid">Parcial</span></td></tr><tr><td>CE-2: Silhouette &gt; 0,30</td><td>Mejor valor 0,18 (K-Means)</td><td><span class="pill bad">No cumplido</span></td></tr><tr><td>CE-3: ≥ 3 insights accionables</td><td>6 insights con KPI y propuesta</td><td><span class="pill good">Cumplido</span></td></tr></tbody></table><div class="lbl" style="margin-top:10px">Silhouette por algoritmo (meta 0,30)</div>${S.map(s=>bar(s[0],Math.max(0,s[1])/.35*100,dec(s[1],4),'lite')).join('')}<div class="row"><span>Meta</span><div class="bar"><i class="hot" style="width:${.3/.35*100}%"></i></div><b>0,30</b></div>`};
+  const km=()=>{$('#auK',root).innerHTML=KM.map(k=>`<div class="kpi"><span>${k[0]}</span><small>Máx ${dec(k[1],1)} °C · lluvia ${dec(k[2],1)} mm · humedad 3pm ${dec(k[3],0)}% · presión ${dec(k[4],0)} hPa</small><div class="bar" style="margin-top:6px"><i class="${k[2]>5?'hot':''}" style="width:${k[2]/11*100}%"></i></div></div>`).join('')};
+  root.addEventListener('click',e=>{const s=e.target.closest('#auP button');if(s){st=s.dataset.v;setSeg(root,'auP',st);stage();return}const m=e.target.closest('[data-m]');if(m){mo=m.dataset.m;model()}});
+  stage();corr();model();cm();ce();km();}
+};
+D['crisp-dm']={
+ html:()=>`<div class="demo"><div class="acts" style="align-items:center"><span class="lbl">Caso</span>${seg('cmV',[['aus','Minería de datos · lluvia (weatherAUS)'],['ret','Machine Learning · ventas y riesgo']],'aus')}</div><div id="cmBox"></div></div>`,
+ init:root=>{let fn=null;const box=$('#cmBox',root);
+  const show=v=>{stopAll();box.textContent='';const c=document.createElement('div');box.appendChild(c);const M=v==='aus'?AUS:RET;c.innerHTML=M.html();fn=M.init(c)||null};
+  root.addEventListener('click',e=>{const s=e.target.closest('#cmV button');if(s){setSeg(root,'cmV',s.dataset.v);show(s.dataset.v)}});
+  show('aus');return ()=>fn&&fn();}
+};
+
+/* ---------- Deep Learning ---------- */
+D['deep-learning']={
+ html:()=>`<div class="demo"><div class="card"><h4>Resultados reales del informe por modalidad</h4><div class="fig" id="dlA"></div></div>
+  <div class="card"><h4>Fusión tardía: ¿cuánto pesa cada rama?</h4><div class="acts" style="margin-bottom:8px" id="dlC"></div>
+  <div class="ctl"><label for="dlW"><span>Peso de la rama de texto<output id="dlWo">80%</output></span><input type="range" id="dlW" min="0" max="100" step="5" value="80"></label></div>
+  <div class="two" style="margin-top:8px"><div id="dlK"></div><div class="fig" id="dlL"></div></div></div>
+  ${sample('Las precisiones (92%, 79-80%, 79%) provienen del informe del proyecto. Los cuatro casos y sus probabilidades por rama son de muestra.')}</div>`,
+ init:root=>{const ACC=[['CNN · imagen',92],['LSTM · texto',79],['Transformer · texto',80],['Fusión multimodal',79]];const C=[['Imagen clara, reseña ambigua',.92,.55],['Imagen ambigua, reseña clara',.48,.93],['Imagen y reseña se contradicen',.85,.12],['Ambas débiles',.52,.47]];let ci=2,w=.8;
+  const draw=()=>{const el=$('#dlA',root),W=wOf(el),H=170,pl=Math.min(150,W*.36),pr=46,bh=26,gap=12;
+   el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Precisión por modelo">${[70,80,90,100].map(v=>{const x=pl+(v-70)/30*(W-pl-pr);return `<line x1="${x}" x2="${x}" y1="0" y2="${H-20}" stroke="var(--line)"/><text x="${x}" y="${H-4}" text-anchor="middle" style="font-size:11px;fill:var(--mute)">${v}%</text>`}).join('')}${ACC.map((a,i)=>{const y=6+i*(bh+gap),x2=pl+(a[1]-70)/30*(W-pl-pr);return `<text x="${pl-8}" y="${y+bh/2+5}" text-anchor="end">${a[0]}</text><rect x="${pl}" y="${y}" width="${x2-pl}" height="${bh}" fill="${i===0?'var(--ink)':i===3?'var(--red)':'var(--mute)'}"/><text x="${x2+6}" y="${y+bh/2+5}" style="font-weight:700">${a[1]}%</text>`}).join('')}</svg><p class="note">Escala desde 70%. La fusión no superó al mejor modelo de texto: la red aprendió a guiarse casi solo por el texto.</p>`;
+   $('#dlC',root).innerHTML=C.map((c,i)=>`<button type="button" class="btn ${i===ci?'':'ghost'}" data-c="${i}" style="min-height:40px;font-size:14px">${c[0]}</button>`).join('');
+   const c=C[ci],f=w*c[2]+(1-w)*c[1];
+   $('#dlK',root).innerHTML=bar('Rama imagen',c[1]*100,Math.round(c[1]*100)+'%','lite')+bar('Rama texto',c[2]*100,Math.round(c[2]*100)+'%','lite')+bar('Fusión',f*100,Math.round(f*100)+'%','hot')+`<p style="margin:10px 0 0">Predicción: <span class="pill ${f>=.5?'good':'bad'}">${f>=.5?'Positiva':'Negativa'}</span></p>`;
+   const l=$('#dlL',root),LW=wOf(l),LH=160,pl2=34,X=x=>pl2+x*(LW-pl2-10),Y=y=>8+(1-y)*(LH-30);let pts=[];for(let k=0;k<=20;k++){const ww=k/20;pts.push(X(ww)+','+Y(ww*c[2]+(1-ww)*c[1]))}
+   l.innerHTML=`<svg width="${LW}" height="${LH}" viewBox="0 0 ${LW} ${LH}" role="img" aria-label="Probabilidad fusionada según peso"><line x1="${pl2}" x2="${LW-10}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="var(--red)" stroke-dasharray="4 4"/><text class="halo" x="${pl2+4}" y="${Y(.5)-5}" style="font-size:11px;fill:var(--red)">límite 0,5</text><polyline points="${pts.join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2.5"/><circle cx="${X(w)}" cy="${Y(f)}" r="6" fill="var(--red)"/>${[0,1].map(y=>`<text x="${pl2-6}" y="${Y(y)+4}" text-anchor="end" style="font-size:11px;fill:var(--mute)">${y}</text>`).join('')}<text x="${pl2}" y="${LH-4}" style="font-size:11px;fill:var(--mute)">solo imagen</text><text x="${LW-10}" y="${LH-4}" text-anchor="end" style="font-size:11px;fill:var(--mute)">solo texto</text></svg>`};
+  root.addEventListener('input',e=>{if(e.target.id==='dlW'){w=e.target.value/100;$('#dlWo',root).textContent=e.target.value+'%';draw()}});
+  root.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){ci=+b.dataset.c;draw()}});
+  draw();return draw;}
+};
+
+/* ---------- Oracle PL/SQL ---------- */
+D['oracle-plsql']={
+ html:()=>`<div class="demo"><div class="acts" style="align-items:center"><span class="lbl">Cargar postulante de ejemplo</span><button class="btn ghost" type="button" data-pr="0">Puntaje alto</button><button class="btn ghost" type="button" data-pr="1">Justo bajo el corte</button><button class="btn ghost" type="button" data-pr="2">Exacto en 4.500</button></div>
+  <div class="card"><h4>INSERT en DETALLE_PUNTAJE_POSTULACION</h4><div class="cols3" id="orIn"></div><div class="lbl" style="margin-top:12px">Composición del puntaje frente al corte</div><div class="fig" id="orBar"></div>
+  <div class="acts" style="margin-top:10px"><button class="btn" type="button" id="orIns">Ejecutar INSERT</button><button class="btn ghost" type="button" id="orQ">Consultar resumen</button></div></div>
+  <div class="two"><div class="card"><h4>RESULTADO_POSTULACION (llenada por el trigger)</h4><div class="scroll"><table class="mini" id="orT"></table></div></div><pre class="term" id="orLog" style="max-height:260px"></pre></div>
+  ${sample('La regla (suma redondeada de seis puntajes y corte en 4.500) reproduce el trigger TRG_RESULTADO_POSTULACION del examen. RUN y puntajes son ficticios.')}</div>`,
+ init:root=>{const F=[['ptje_annos_exp','Años de experiencia'],['ptje_horas_trab','Horas trabajadas'],['ptje_zona_extrema','Zona extrema'],['ptje_ranking_inst','Ranking institución'],['ptje_extra_1','Extra 1'],['ptje_extra_2','Extra 2']];
+  const PR=[[1200,900,800,1300,500,400],[1000,850,600,1200,500,300],[1100,800,700,1200,400,300]];let n=3,ROWS=[['10111222-3',5120,'SELECCIONADO'],['12333444-5',3980,'NO SELECCIONADO']],L=['<span class="m">SQL> conectado · trigger TRG_RESULTADO_POSTULACION habilitado</span>'];
+  $('#orIn',root).innerHTML=F.map((f,i)=>`<label class="ctl" style="display:block"><span class="lbl">${f[1]}</span><input class="num-in" type="number" id="or${i}" value="${PR[1][i]}" min="0" max="3000" step="50" inputmode="numeric"></label>`).join('');
+  const vals=()=>F.map((_,i)=>+$('#or'+i,root).value||0),sum=()=>Math.round(vals().reduce((a,b)=>a+b,0));
+  const draw=()=>{const el=$('#orBar',root),W=wOf(el),H=64,mx=6500,X=v=>v/mx*W;let acc=0;const vs=vals(),s=sum();
+   el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Puntaje ${s}">${vs.map((v,i)=>{const x=X(acc);acc+=v;return `<rect x="${x}" y="8" width="${Math.max(0,X(v)-1)}" height="26" fill="var(--ink)" opacity="${1-i*.12}"/>`}).join('')}<line x1="${X(4500)}" x2="${X(4500)}" y1="0" y2="42" stroke="var(--red)" stroke-width="3"/><text class="halo" x="${X(4500)}" y="58" text-anchor="middle" style="fill:var(--red);font-weight:700">corte 4.500</text><text class="halo" x="${Math.min(W-4,X(s)+6)}" y="27" text-anchor="${X(s)>W-70?'end':'start'}" style="font-weight:700">${fmt(s)}</text></svg>`;
+   $('#orT',root).innerHTML=`<thead><tr><th>RUN</th><th class="num">Puntaje</th><th>Estado</th></tr></thead><tbody>${ROWS.map((r,i)=>`<tr class="${i===ROWS.length-1&&ROWS.length>2?'new':''}"><td>${r[0]}</td><td class="num">${fmt(r[1])}</td><td><span class="pill ${r[2]==='SELECCIONADO'?'good':'bad'}">${r[2]}</span></td></tr>`).join('')}</tbody>`;
+   $('#orLog',root).innerHTML=L.join('\n')};
+  root.addEventListener('input',draw);
+  root.addEventListener('click',e=>{const p=e.target.closest('[data-pr]');if(p){PR[p.dataset.pr].forEach((v,i)=>$('#or'+i,root).value=v);draw();return}
+   if(e.target.id==='orIns'){const s=sum(),run=`1${String(4000000+n*137911).slice(0,7)}-${n%10}`,st=s>=4500?'SELECCIONADO':'NO SELECCIONADO';n++;
+    L.push(`<span class="k">SQL></span> INSERT INTO DETALLE_PUNTAJE_POSTULACION VALUES ('${run}', ${vals().join(', ')});`,`<span class="m">     trigger: v_ptj_final := ROUND(${vals().join(' + ')}) = ${s}</span>`,`<span class="m">     trigger: ${s} >= 4500 ? </span><span class="${s>=4500?'o':'e'}">${st}</span>`,`<span class="o">1 fila insertada. 1 fila creada en RESULTADO_POSTULACION.</span>`);ROWS.push([run,s,st]);draw();return}
+   if(e.target.id==='orQ'){const g={};ROWS.forEach(r=>{g[r[2]]=g[r[2]]||[0,0];g[r[2]][0]++;g[r[2]][1]+=r[1]});
+    L.push(`<span class="k">SQL></span> SELECT estado, COUNT(*), ROUND(AVG(puntaje)) FROM RESULTADO_POSTULACION GROUP BY estado;`,`<span class="m">ESTADO               TOTAL   PROMEDIO</span>`,...Object.entries(g).map(([k,v])=>`${k.padEnd(20)} ${String(v[0]).padStart(5)}   ${String(Math.round(v[1]/v[0])).padStart(8)}`),`<span class="o">${Object.keys(g).length} filas seleccionadas.</span>`);draw()}});
+  draw();return draw;}
+};
+
+/* ---------- E-Shop ---------- */
+D['e-shop']={
+ html:()=>`<div class="demo"><div class="two"><div class="card"><h4>Matriz de probabilidad e impacto: elige un riesgo</h4><div class="heat" id="esH"></div>
+   <div class="acts" style="margin-top:10px"><button class="btn ghost" type="button" data-x="mit">Mitigar (−1 probabilidad)</button><button class="btn ghost" type="button" data-x="tra">Transferir (−1 impacto)</button><button class="btn ghost" type="button" data-x="rst">Restablecer</button></div></div>
+  <div class="card"><h4>Exposición por riesgo (probabilidad × impacto)</h4><div id="esX"></div><div class="kpis" id="esK" style="margin-top:10px"></div></div></div>
+  <div class="card"><h4>Monte Carlo: 2.000 escenarios de duración del proyecto</h4><div class="acts" style="margin-bottom:8px">${seg('esM',[['base','Escenario base'],['mit','Con mitigación'],['sin','Sin holgura']],'base')}</div><div class="fig" id="esMC"></div><div class="kpis" id="esMK" style="margin-top:8px"></div></div>
+  ${sample('Los códigos ES-01 a ES-06 son los del plan; categorías, valores y duraciones son ilustrativos para la demo.')}</div>`,
+ init:root=>{const BASE=[['ES-01','Proveedor',4,4],['ES-02','Técnico',3,5],['ES-03','Seguridad',2,5],['ES-04','Alcance',4,3],['ES-05','Equipo',3,3],['ES-06','Presupuesto',2,4]];let R,sel='ES-02',mode='base';const reset=()=>{R=BASE.map(x=>x.slice())};
+  const ACT=[['Diseño',5,8,14],['Desarrollo',15,20,35],['Pruebas',4,6,12],['Despliegue',2,3,7]];
+  const tri=(r,a,m,b)=>{const u=r(),c=(m-a)/(b-a);return u<c?a+Math.sqrt(u*(b-a)*(m-a)):b-Math.sqrt((1-u)*(b-a)*(b-m))};
+  const col=s=>`color-mix(in srgb,var(--red) ${Math.round(s/25*85)}%,var(--soft))`;
+  const draw=()=>{let h='';for(let p=5;p>=1;p--){h+=`<div class="ax">${p}</div>`;for(let i=1;i<=5;i++){const here=R.filter(x=>x[2]===p&&x[3]===i);h+=`<div class="c" style="background:${col(p*i)}">${here.map(x=>`<button class="rk" type="button" data-r="${x[0]}" aria-pressed="${x[0]===sel}">${x[0]}</button>`).join('')}</div>`}}
+   h+=`<div></div>${[1,2,3,4,5].map(i=>`<div class="ax">${i}</div>`).join('')}`;$('#esH',root).innerHTML=h+`<div class="note" style="grid-column:1/-1;margin:4px 0 0">Vertical: probabilidad. Horizontal: impacto.</div>`;
+   const S=R.map(x=>[x,x[2]*x[3]]).sort((a,b)=>b[1]-a[1]);$('#esX',root).innerHTML=S.map(s=>bar(`<b>${s[0][0]}</b> ${s[0][1]}`,s[1]/25*100,s[1],s[0][0]===sel?'hot':s[1]>=12?'':'lite')).join('');
+   const tot=S.reduce((a,s)=>a+s[1],0),base=BASE.reduce((a,x)=>a+x[2]*x[3],0),hi=S.filter(s=>s[1]>=12).length;$('#esK',root).innerHTML=kpi('Exposición total',tot,base!==tot?`antes ${base}`:'',tot<base?'good':'')+kpi('Riesgos altos (≥12)',hi,'',hi?'alert':'good');
+   const r=rng(3),k=mode==='mit'?.7:mode==='sin'?1.3:1,Sm=[];for(let n=0;n<2000;n++)Sm.push(ACT.reduce((s,a)=>{const pe=a[2]+(a[3]-a[2])*k;return s+tri(r,a[1],a[2],Math.max(a[2]+.5,pe))},0));Sm.sort((a,b)=>a-b);
+   const q=p=>Sm[Math.floor(p*(Sm.length-1))],lo=Math.floor(Sm[0]),hi2=Math.ceil(Sm[Sm.length-1]),B=30,hg=Array(B).fill(0);Sm.forEach(x=>hg[Math.min(B-1,Math.floor((x-lo)/(hi2-lo)*B))]++);const mh=Math.max(...hg),det=ACT.reduce((s,a)=>s+a[2],0);
+   const el=$('#esMC',root),W=wOf(el),H=190,pl=10,pr=10,pb=26,X=v=>pl+(v-lo)/(hi2-lo)*(W-pl-pr),bw=(W-pl-pr)/B;
+   el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Distribución de duración">${hg.map((c,i)=>{const x0=lo+i*(hi2-lo)/B;return `<rect x="${pl+i*bw}" y="${(H-pb)*(1-c/mh)+6}" width="${bw-1}" height="${(H-pb-6)*c/mh}" fill="${x0>=q(.8)?'var(--red)':'var(--ink)'}" opacity="${x0>=q(.8)?.85:.7}"/>`}).join('')}${[['P50',q(.5)],['P80',q(.8)],['Plan',det]].map((m,i)=>`<line x1="${X(m[1])}" x2="${X(m[1])}" y1="0" y2="${H-pb}" stroke="${i===2?'var(--mute)':'var(--ink)'}" stroke-width="2" stroke-dasharray="${i===2?'4 3':''}"/><text class="halo" x="${X(m[1])+4}" y="${14+i*15}" style="font-weight:700;font-size:12px">${m[0]} ${Math.round(m[1])} d</text>`).join('')}${[lo,Math.round((lo+hi2)/2),hi2].map(v=>`<text x="${X(v)}" y="${H-8}" text-anchor="middle" style="font-size:11px;fill:var(--mute)">${v} d</text>`).join('')}</svg>`;
+   $('#esMK',root).innerHTML=kpi('Plan determinista',det+' d','suma de duraciones probables')+kpi('P50',Math.round(q(.5))+' d')+kpi('P80',Math.round(q(.8))+' d','',q(.8)>det?'alert':'')+kpi('Prob. de cumplir el plan',Math.round(Sm.filter(x=>x<=det).length/20)+'%')};
+  root.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){sel=b.dataset.r;draw();return}
+   const x=e.target.closest('[data-x]');if(x){const it=R.find(r=>r[0]===sel);if(x.dataset.x==='mit')it[2]=Math.max(1,it[2]-1);if(x.dataset.x==='tra')it[3]=Math.max(1,it[3]-1);if(x.dataset.x==='rst')reset();draw();return}
+   const s=e.target.closest('#esM button');if(s){mode=s.dataset.v;setSeg(root,'esM',mode);draw()}});
+  reset();draw();return draw;}
+};
+
+/* ---------- Uso de IA en el proyecto: prototipos conceptuales (reglas en el navegador, sin modelo entrenado) ---------- */
+const AI={};
+const conf=(v,lab='Confianza')=>bar(lab,v*100,Math.round(v*100)+'%',v<.6?'hot':'');
+const optBtns=(id,arr,sel)=>`<div class="acts" id="${id}">${arr.map((a,i)=>`<button type="button" class="btn ${i===sel?'':'ghost'}" data-k="${i}" style="min-height:40px;font-size:14px;text-align:left">${esc(a)}</button>`).join('')}</div>`;
+const pick=(root,id,i)=>$$('#'+id+' [data-k]',root).forEach(b=>b.classList.toggle('ghost',+b.dataset.k!==i));
+const hits=(txt,dict)=>{const t=norm(txt);return Object.entries(dict).map(([k,ws])=>[k,ws.filter(w=>t.includes(norm(w)))]).sort((a,b)=>b[1].length-a[1].length)};
+const markWords=(txt,ws)=>{let h=esc(txt);[...new Set(ws)].sort((a,b)=>b.length-a.length).forEach(w=>{const re=new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');h=h.replace(re,'<mark>$1</mark>')});return h};
+
+AI.codeflow={
+ html:()=>`<div class="lbl">Elige una respuesta incorrecta en un ejercicio del juego</div>${optBtns('aiC',['Secuencias: respondió "x"','Bucles: respondió "4"','Bucles: respondió "15"','Programación: respondió "6"','POO: respondió "..."'],0)}<div class="two" id="aiCo" style="margin-top:12px"></div>`,
+ init:root=>{const C=[[0,'Confunde la variable con su contenido','Ojo: imprimir(x) muestra lo que x guarda, no la letra x. Sigue el valor línea por línea: primero vale 2, ¿y después?',.88,'18% del curso'],
+  [2,'Confunde contador con acumulador','Contaste cuántas veces se repite el bucle, pero total va guardando una suma. Anota cuánto vale total después de cada vuelta.',.82,'23% del curso'],
+  [2,'Error de límite: incluye un valor de más','Tu resultado incluye un 5. Revisa hasta qué número llega i: el bucle termina en 4.',.79,'9% del curso'],
+  [3,'No compone funciones','Calculaste doble(3), pero ese 6 vuelve a entrar en doble(). ¿Cuánto es doble(6)?',.85,'14% del curso'],
+  [5,'No aplica polimorfismo','Perro tiene su propia versión de sonido(). Cuando el objeto es un Perro, ¿cuál de las dos se ejecuta?',.8,'21% del curso']];
+  const show=i=>{pick(root,'aiC',i);const c=C[i];$('#aiCo',root).innerHTML=`<div class="card"><h4>Pista fija actual (del juego)</h4><div class="hint">${esc(CF[c[0]].h[0])}</div><p class="note">Es la misma para cualquier error en este ejercicio.</p></div>
+   <div class="card"><h4>Pista personalizada (prototipo)</h4><div class="hint" style="border-color:var(--red)"><b>Error detectado: ${c[1]}</b>${esc(c[2])}</div>${conf(c[3],'Confianza del diagnóstico')}<div class="lbl" style="margin-top:8px">Señales usadas</div><div class="tags" style="margin-top:4px"><span>respuesta elegida</span><span>módulo y concepto</span><span>intentos previos</span><span>tiempo en el ejercicio</span></div><div class="lbl" style="margin-top:8px">Para el docente</div><p style="margin:2px 0 0;font-size:14px">${c[4]} comete este mismo error: conviene reforzarlo en clase.</p></div>`};
+  root.addEventListener('click',e=>{const b=e.target.closest('#aiC [data-k]');if(b)show(+b.dataset.k)});show(0);}
+};
+
+AI.tellevoapp={
+ html:()=>`<div class="acts" style="align-items:center">${seg('aiTd',[['Lu','Lunes'],['Mi','Miércoles'],['Vi','Viernes']],'Lu')}${seg('aiTw',[['seco','Día seco'],['lluvia','Pronóstico de lluvia']],'seco')}</div><div class="card" style="margin-top:12px"><h4>Demanda estimada de pasajeros frente a cupos ofrecidos, por franja</h4><div id="aiTc"></div><div class="key"><span><i class="dot"></i>Demanda estimada</span><span><i class="dot lite"></i>Cupos publicados</span><span><i class="dot" style="background:var(--red)"></i>Faltan cupos</span></div></div><div class="two" id="aiTr" style="margin-top:12px"></div>`,
+ init:root=>{const F=['06:30','07:30','08:30','10:00','12:30','14:00','17:00','19:00'],B=[8,22,30,12,9,14,25,18],O=[6,18,21,10,8,10,17,15],DF={Lu:1.1,Mi:1,Vi:.8};let d='Lu',w='seco';
+  const draw=()=>{const k=DF[d]*(w==='lluvia'?1.3:1),D=B.map(x=>Math.round(x*k)),mx=Math.max(...D,...O);
+   $('#aiTc',root).innerHTML=`<div class="cols" style="height:170px;gap:10px">${F.map((f,i)=>`<div style="flex-direction:row;align-items:flex-end;gap:2px;display:flex" title="${f}: ${D[i]} pasajeros, ${O[i]} cupos"><i style="height:${D[i]/mx*100}%;background:${D[i]>O[i]?'var(--red)':'var(--ink)'}"></i><i style="height:${O[i]/mx*100}%;background:var(--mute);opacity:.6"></i></div>`).join('')}</div><div style="display:flex;gap:10px;font-size:12px;color:var(--mute);margin-top:4px">${F.map(f=>`<span style="flex:1;text-align:center">${f}</span>`).join('')}</div>`;
+   const gaps=F.map((f,i)=>[f,D[i]-O[i]]).filter(g=>g[1]>0).sort((a,b)=>b[1]-a[1]);
+   $('#aiTr',root).innerHTML=`<div class="card"><h4>Recomendaciones para conductores</h4>${gaps.length?gaps.slice(0,3).map(g=>`<div class="mc"><span>Publicar viajes a las <b>${g[0]}</b></span><span class="pill bad">faltan ${g[1]}</span></div>`).join(''):'<p class="note">La oferta cubre la demanda estimada.</p>'}</div><div class="card"><h4>Señales consideradas</h4><div class="tags"><span>historial de viajes</span><span>día de la semana</span><span>pronóstico del clima</span><span>cupos publicados</span></div><p class="note">El clima ya se consulta en la app (OpenWeatherMap); el prototipo supone que la lluvia sube la demanda en 30%.</p></div>`};
+  root.addEventListener('click',e=>{const s=e.target.closest('#aiTd button,#aiTw button');if(!s)return;if(s.parentElement.id==='aiTd')d=s.dataset.v;else w=s.dataset.v;setSeg(root,s.parentElement.id,s.dataset.v);draw()});draw();}
+};
+
+AI['data-warehouse']={
+ html:()=>`<div class="lbl">Pregunta en lenguaje natural (elige una o escribe)</div>${optBtns('aiDq',['¿Qué sucursal vendió más en el semestre?','Ventas por categoría en abril','¿Qué vendedor tuvo menos unidades en el primer trimestre?','¿Cómo evolucionó el total neto mes a mes?'],0)}
+  <form id="aiDf" class="acts" style="margin-top:8px"><input id="aiDi" class="num-in" style="flex:1 1 260px" value="¿Qué sucursal vendió más en el semestre?" aria-label="Pregunta"><button class="btn" type="submit">Preguntar</button><button class="btn ghost" type="button" id="aiDx">Restablecer ejemplo</button></form>
+  <div class="two" style="margin-top:12px"><div class="card"><h4>Cómo la interpretó</h4><div id="aiDp"></div></div><div class="card"><h4>Resultado</h4><div id="aiDr"></div></div></div><pre class="term" id="aiDs" style="margin-top:12px"></pre>`,
+ init:root=>{const F=samarFacts(),MES=['enero','febrero','marzo','abril','mayo','junio'],DIM={suc:['Dim_Sucursal','sucursal'],cat:['Dim_Producto','categoria'],ven:['Dim_Vendedor','vendedor'],m:['Dim_Fecha','mes']};
+  const ask=q=>{const t=norm(q);let dim=null,s=0;if(/sucursal/.test(t))dim='suc';else if(/categor|producto/.test(t))dim='cat';else if(/vendedor/.test(t))dim='ven';else if(/mes a mes|evoluc|tendencia|mensual/.test(t))dim='m';if(dim)s+=.45;
+   const me=/unidad/.test(t)?'uni':'neto';s+=/unidad|venta|vend|neto|total/.test(t)?.2:.05;let per=[1,6],pl='semestre';MES.forEach((m,i)=>{if(t.includes(m)){per=[i+1,i+1];pl=MES[i]}});if(/primer trimestre|t1/.test(t)){per=[1,3];pl='enero a marzo'}if(/segundo trimestre|t2/.test(t)){per=[4,6];pl='abril a junio'}s+=.2;const asc=/menos|menor|peor/.test(t);if(/mas|mayor|mejor|menos|menor|peor|por|evoluc/.test(t))s+=.12;
+   if(!dim){$('#aiDp',root).innerHTML=`${conf(.2)}<p class="note">El prototipo solo responde sobre ventas por sucursal, categoría, vendedor o mes. Una pregunta fuera de ese catálogo se deriva a un analista.</p>`;$('#aiDr',root).innerHTML='<p class="note">Sin consulta generada.</p>';$('#aiDs',root).innerHTML='<span class="e">-- no se generó SQL: intención no reconocida</span>';return}
+   const g={};F.filter(x=>x.m>=per[0]&&x.m<=per[1]).forEach(x=>{const k=dim==='m'?MES[x.m-1]:x[dim];g[k]=(g[k]||0)+x[me]});let L=Object.entries(g);if(dim!=='m')L.sort((a,b)=>asc?a[1]-b[1]:b[1]-a[1]);const mx=Math.max(...L.map(x=>x[1]));
+   $('#aiDp',root).innerHTML=`<div class="tags"><span>Medida: ${me==='neto'?'total neto':'unidades'}</span><span>Por: ${DIM[dim][0]}</span><span>Periodo: ${pl}</span>${dim!=='m'?`<span>Orden: ${asc?'menor primero':'mayor primero'}</span>`:''}</div><div style="margin-top:10px">${conf(Math.min(.97,s))}</div><p class="note">Solo genera SELECT sobre vistas autorizadas del modelo estrella; un analista valida las consultas nuevas antes de agregarlas al catálogo.</p>`;
+   $('#aiDr',root).innerHTML=`<p style="margin:0 0 8px"><b>${esc(L[0][0])}</b> ${dim==='m'?'abre la serie':asc?'es el más bajo':'lidera'} con ${me==='neto'?'$'+dec(L[0][1]/1e6)+' M':fmt(L[0][1])+' unidades'}.</p>`+L.map((x,i)=>bar(esc(x[0]),x[1]/mx*100,me==='neto'?'$'+dec(x[1]/1e6)+' M':fmt(x[1]),i===0&&dim!=='m'?'hot':'')).join('');
+   const c=DIM[dim];$('#aiDs',root).innerHTML=`<span class="m">-- SQL generado por el prototipo (solo lectura)</span>\n<span class="k">SELECT</span> d.${c[1]}, <span class="k">SUM</span>(f.${me==='neto'?'total_neto':'cantidad'}) <span class="k">AS</span> valor\n<span class="k">FROM</span> FACT_VENTAS_CATEGORIA f\n<span class="k">JOIN</span> ${c[0]} d <span class="k">ON</span> d.id = f.id_${c[0].slice(4).toLowerCase()}${dim!=='m'?`\n<span class="k">JOIN</span> Dim_Fecha t <span class="k">ON</span> t.id = f.id_fecha`:''}\n<span class="k">WHERE</span> ${dim==='m'?'d':'t'}.mes <span class="k">BETWEEN</span> ${per[0]} <span class="k">AND</span> ${per[1]}\n<span class="k">GROUP BY</span> d.${c[1]} <span class="k">ORDER BY</span> ${dim==='m'?'d.mes':'valor '+(asc?'ASC':'DESC')};`};
+  root.addEventListener('click',e=>{const b=e.target.closest('#aiDq [data-k]');if(b){const q=b.textContent;$('#aiDi',root).value=q;pick(root,'aiDq',+b.dataset.k);ask(q)}});
+  root.addEventListener('submit',e=>{e.preventDefault();pick(root,'aiDq',-1);ask($('#aiDi',root).value)});
+  root.addEventListener('click',e=>{if(e.target.id==='aiDx'){const q=$('#aiDq [data-k="0"]',root).textContent;$('#aiDi',root).value=q;pick(root,'aiDq',0);ask(q)}});ask($('#aiDi',root).value);}
+};
+
+AI['big-data-nestle']={
+ html:()=>`<div class="acts" style="align-items:center"><button class="btn" type="button" id="aiNg">Pausar</button><button class="btn ghost" type="button" data-inj="drop">Inyectar caída de ventas</button><button class="btn ghost" type="button" data-inj="peak">Inyectar peak</button><button class="btn ghost" type="button" data-inj="bad">Carga con errores</button></div>
+  <div class="ctl" style="margin-top:8px;max-width:420px"><label for="aiNk"><span>Sensibilidad de la banda esperada<output id="aiNko">2,5 desviaciones</output></span><input type="range" id="aiNk" min="1.5" max="4" step="0.5" value="2.5"></label></div>
+  <div class="card" style="margin-top:10px"><h4>Ingresos por ventana con banda esperada aprendida del historial reciente</h4><div class="fig" id="aiNc"></div></div>
+  <div class="two" style="margin-top:12px"><div class="kpis" id="aiNkp"></div><pre class="term" id="aiNl" style="max-height:180px"></pre></div>`,
+ init:root=>{const r=rng(9);let S=[],t=0,inj=null,on=true,k=2.5,AL=[],tm;
+  const gen=()=>{t++;let v=1000+180*Math.sin(t/5)+gauss(r)*45,bad=Math.round(4+r()*4);if(inj==='drop')v*=.55;if(inj==='peak')v*=1.7;if(inj==='bad')bad=38+Math.round(r()*10);inj=null;
+   const w=S.slice(-12).map(s=>s.v),mu=w.length?w.reduce((a,b)=>a+b,0)/w.length:v,sd=w.length>4?Math.sqrt(w.reduce((a,b)=>a+(b-mu)**2,0)/w.length):999,lo=mu-k*sd,hi=mu+k*sd,an=w.length>6&&(v<lo||v>hi);
+   S.push({t,v,lo,hi,an,bad});if(S.length>40)S.shift();
+   if(an)AL.unshift(`<span class="m">ventana ${t}</span> <span class="e">${v<lo?'CAÍDA':'PEAK'}</span> US$ ${fmt(v)} fuera de la banda ${fmt(Math.max(0,lo))}–${fmt(hi)} (${dec(Math.abs(v-mu)/sd,1)} desv.)`);
+   if(bad>25)AL.unshift(`<span class="m">ventana ${t}</span> <span class="e">CALIDAD</span> ${bad}% de registros inválidos: revisar la fuente antes de usar la ventana`);AL=AL.slice(0,30);draw()};
+  const draw=()=>{const el=$('#aiNc',root),W=wOf(el),H=200,pl=48,pr=12,pt=10,pb=22;if(!S.length){el.innerHTML='';return}const vs=S.flatMap(s=>[s.v,s.hi,Math.max(0,s.lo)]).filter(x=>isFinite(x)&&x<5000),mx=Math.max(...vs)*1.05,mn=Math.min(...vs)*.9,X=i=>pl+i/(39)*(W-pl-pr),Y=v=>pt+(1-(clamp(v,mn,mx)-mn)/(mx-mn))*(H-pt-pb);
+   const B=S.map((s,i)=>s.lo>-1e5&&s.hi<1e5&&s.hi-s.lo<4000?[X(i),Y(s.hi),Y(s.lo)]:null);const up=B.map(b=>b?b[0]+','+b[1]:'').filter(Boolean),dn=B.filter(Boolean).reverse().map(b=>b[0]+','+b[2]);
+   el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Ingresos por ventana">${[mn,(mn+mx)/2,mx].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" style="font-size:11px;fill:var(--mute)">${fmt(v)}</text>`).join('')}${up.length>1?`<polygon points="${up.concat(dn).join(' ')}" fill="var(--ink)" opacity=".1"/>`:''}<polyline points="${S.map((s,i)=>X(i)+','+Y(s.v)).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2"/>${S.map((s,i)=>s.an?`<circle cx="${X(i)}" cy="${Y(s.v)}" r="6" fill="var(--red)"/>`:s.bad>25?`<rect x="${X(i)-5}" y="${Y(s.v)-5}" width="10" height="10" fill="var(--amb)"/>`:'').join('')}<text x="${W-pr}" y="${H-6}" text-anchor="end" style="font-size:11px;fill:var(--mute)">banda gris: rango esperado · rojo: anomalía · ámbar: calidad</text></svg>`;
+   const an=S.filter(s=>s.an).length;$('#aiNkp',root).innerHTML=kpi('Ventanas analizadas',t)+kpi('Alertas de anomalía',an,'',an?'alert':'')+kpi('Alertas de calidad',S.filter(s=>s.bad>25).length)+kpi('Sensibilidad',dec(k,1)+' desv.',k<2?'más falsas alarmas':k>3?'puede perder eventos':'equilibrada');
+   $('#aiNl',root).innerHTML=AL.length?AL.join('\n'):'<span class="m">sin alertas: el flujo está dentro de lo esperado</span>'};
+  for(let i=0;i<22;i++)gen();tm=every(gen,800);
+  root.addEventListener('input',e=>{if(e.target.id==='aiNk'){k=+e.target.value;$('#aiNko',root).textContent=dec(k,1)+' desviaciones'}});
+  root.addEventListener('click',e=>{const b=e.target.closest('[data-inj]');if(b){inj=b.dataset.inj;if(!on)gen();return}if(e.target.id==='aiNg'){on=!on;if(on)tm=every(gen,800);else clearInterval(tm);e.target.textContent=on?'Pausar':'Continuar'}});
+  return draw;}
+};
+
+AI['qa-madaax']={
+ html:()=>`<div class="lbl">Incidencia nueva reportada (elige o edita el texto)</div>${optBtns('aiQq',['Al registrar una salida, el stock queda en negativo','Cualquier usuario con rol consulta puede editar productos','La búsqueda por categoría tarda más de 8 segundos','El mensaje de error del formulario tiene un error de ortografía'],0)}
+  <form id="aiQf" style="margin-top:8px;display:grid;gap:8px"><textarea id="aiQt" class="num-in" rows="2" style="padding:8px;min-height:64px" aria-label="Descripción de la incidencia">Al registrar una salida, el stock queda en negativo</textarea><div class="acts"><button class="btn" type="submit">Clasificar</button><button class="btn ghost" type="button" id="aiQx">Restablecer ejemplo</button></div></form>
+  <div class="two" style="margin-top:12px"><div class="card"><h4>Clasificación sugerida</h4><div id="aiQc"></div></div><div class="card"><h4>Caso de prueba sugerido</h4><pre class="term" id="aiQg" style="white-space:pre-wrap"></pre><div class="lbl" style="margin-top:8px">Defectos parecidos del historial</div><div id="aiQs"></div></div></div>
+  <div class="card" style="margin-top:12px"><h4>Revisión humana</h4><div class="acts"><button class="btn" type="button" data-rv="ok">Aceptar sugerencia</button><button class="btn ghost" type="button" data-rv="fix">Corregir</button></div><div id="aiQr" style="margin-top:8px"></div></div>`,
+ init:root=>{const MODS={Productos:['producto','codigo','sku'],Stock:['stock','inventario','cantidad','negativo'],Movimientos:['salida','entrada','movimiento','historial'],Búsqueda:['busqueda','buscar','filtro','categoria'],Seguridad:['rol','permiso','sesion','contrasena','login','acceso','cualquier usuario'],Formularios:['formulario','mensaje','campo']};
+  const SEV={Crítica:['cualquier usuario','acceso indebido','no permite','perdida','borra','puede editar'],Alta:['negativo','incorrecto','no guarda','error al'],Media:['tarda','lento','segundos','demora'],Baja:['ortografia','texto','color','alineado','mensaje']};
+  const TYP={Seguridad:['rol','permiso','acceso','cualquier usuario','sesion'],Rendimiento:['tarda','segundos','lento','demora'],Usabilidad:['ortografia','mensaje','texto'],Funcional:['negativo','registrar','guarda','salida','stock']};
+  const HIST=[['D-02','Stock','Stock negativo tras salida'],['D-04','Seguridad','Rol consulta accede a edición'],['D-10','Seguridad','Sesión no expira'],['D-03','Búsqueda','Distingue mayúsculas'],['D-08','Búsqueda','Orden inconsistente'],['D-06','Productos','Mensaje de error poco claro'],['D-07','Categorías','Guarda producto sin categoría']];
+  let last=null,rev={ok:3,fix:1};
+  const run=txt=>{const m=hits(txt,MODS),s=hits(txt,SEV),ty=hits(txt,TYP);const top=(h,def)=>h[0][1].length?h[0]:[def,[]];const M=top(m,'Sin clasificar'),Sv=top(s,'Media'),T=top(ty,'Funcional');const words=[...M[1],...Sv[1],...T[1]];const c=Math.min(.95,.35+words.length*.12);last={M:M[0],S:Sv[0],T:T[0]};
+   $('#aiQc',root).innerHTML=`<div class="tags"><span>Módulo: <b>${M[0]}</b></span><span>Severidad: <b>${Sv[0]}</b></span><span>Tipo: <b>${T[0]}</b></span></div><div style="margin-top:10px">${conf(c)}</div><div class="lbl" style="margin-top:6px">Palabras que guiaron la decisión</div><p style="margin:4px 0 0;font-size:15px">${markWords(txt,words)}</p>${c<.6?'<p class="note">Confianza baja: queda en cola para revisión manual.</p>':''}`;
+   $('#aiQg',root).textContent=`Dado un usuario con permisos de ${T[0]==='Seguridad'?'consulta':'operador'}\nCuando ${txt.toLowerCase().replace(/\.$/,'')}\nEntonces el sistema debe ${T[0]==='Seguridad'?'rechazar la acción y registrar el intento':T[0]==='Rendimiento'?'responder en menos de 2 segundos':T[0]==='Usabilidad'?'mostrar un mensaje claro y sin errores':'impedir el estado inválido y avisar al usuario'}`;
+   const sim=HIST.filter(h=>h[1]===M[0]||(M[0]==='Búsqueda'&&h[1]==='Categorías'));$('#aiQs',root).innerHTML=sim.length?sim.map(h=>`<div class="mc"><span><b>${h[0]}</b> · ${h[2]}</span><span class="pill mid">${h[1]}</span></div>`).join(''):'<p class="note">Sin coincidencias en el historial.</p>';rv()};
+  const rv=()=>{$('#aiQr',root).innerHTML=bar('Acuerdo con el revisor',rev.ok/(rev.ok+rev.fix)*100,`${rev.ok} de ${rev.ok+rev.fix}`)+'<p class="note">La sugerencia nunca se aplica sola: el analista acepta o corrige, y ese registro mide si el prototipo sirve.</p>'};
+  root.addEventListener('click',e=>{const b=e.target.closest('#aiQq [data-k]');if(b){$('#aiQt',root).value=b.textContent;pick(root,'aiQq',+b.dataset.k);run(b.textContent);return}const r=e.target.closest('[data-rv]');if(r&&last){rev[r.dataset.rv]++;rv()}});
+  root.addEventListener('submit',e=>{e.preventDefault();pick(root,'aiQq',-1);run($('#aiQt',root).value)});
+  root.addEventListener('click',e=>{if(e.target.id==='aiQx'){const q=$('#aiQq [data-k="0"]',root).textContent;$('#aiQt',root).value=q;pick(root,'aiQq',0);run(q)}});run($('#aiQt',root).value);}
+};
+
+AI['pet-amigos']={
+ html:()=>`<div class="two"><div class="card"><h4>Asistente de pedidos: elige la pregunta del cliente</h4>${optBtns('aiPq',['¿Dónde está mi pedido 1042?','Me cobraron dos veces','Quiero cambiar la dirección de envío','¿Tienen alimento para gatos sin granos?'],0)}<div id="aiPc" style="margin-top:10px"></div></div>
+  <div class="card"><h4>Pagos marcados para revisar: toca una fila</h4><table class="mini" id="aiPt"></table><div id="aiPf" style="margin-top:10px"></div></div></div>`,
+ init:root=>{const Q=[['Tu pedido #1042 se pagó el martes y está en preparación. Despacho estimado: viernes.',['pedidos.estado','despachos.fecha_estimada'],.93,null],
+  ['Revisé tus transacciones: hay un solo cobro autorizado. El segundo intento fue rechazado por el banco y no se cobró.',['transacciones (estado y monto)'],.88,null],
+  ['El pedido todavía no sale de bodega, así que el cambio es posible. Te derivo con una persona del equipo para confirmar la nueva dirección.',['pedidos.estado'],.74,'Ticket creado para soporte humano'],
+  ['Esa consulta es sobre el catálogo y no tengo información confiable para responderla. Te derivo con el equipo de ventas.',[],.32,'Fuera de alcance: derivado']];
+  const T=[['TX-3301',18990,1,0,0,0],['TX-3302',249900,3,1,1,0],['TX-3303',32500,0,0,0,0],['TX-3304',89900,2,1,0,1],['TX-3305',12990,0,0,1,0]];const prom=35000;
+  const score=t=>{const f=[['Monto sobre el promedio del cliente',Math.min(1,Math.max(0,t[1]/prom-1)/5),.35],['Reintentos de pago',Math.min(1,t[2]/3),.25],['Cuenta creada hace menos de 24 h',t[3],.2],['Compra de madrugada',t[4],.1],['País de la tarjeta distinto al del envío',t[5],.1]];return [f,f.reduce((a,x)=>a+x[1]*x[2],0)]};
+  let sel=1;
+  const chat=i=>{pick(root,'aiPq',i);const q=Q[i];$('#aiPc',root).innerHTML=`<div class="hint"><b>Cliente</b>${esc($$('#aiPq [data-k]',root)[i].textContent)}</div><div class="hint" style="margin-top:6px;border-color:var(--ink);background:var(--bg)"><b>Asistente (prototipo)</b>${esc(q[0])}</div><div style="margin-top:8px">${conf(q[2])}</div><div class="tags" style="margin-top:6px">${q[1].length?q[1].map(x=>`<span>consultó: ${x}</span>`).join(''):'<span>sin consulta a datos</span>'}${q[3]?`<span>${q[3]}</span>`:''}</div>`};
+  const tx=()=>{$('#aiPt',root).innerHTML=`<thead><tr><th>Transacción</th><th class="num">Monto</th><th>Riesgo</th></tr></thead><tbody>${T.map((t,i)=>{const s=score(t)[1];return `<tr data-t="${i}" style="cursor:pointer;${i===sel?'background:var(--soft)':''}"><td>${t[0]}</td><td class="num">$${fmt(t[1])}</td><td><span class="pill ${s>.45?'bad':s>.2?'mid':'good'}">${s>.45?'Alto':s>.2?'Medio':'Bajo'} · ${Math.round(s*100)}</span></td></tr>`}).join('')}</tbody>`;
+   const [f,s]=score(T[sel]);$('#aiPf',root).innerHTML=`<div class="lbl">Por qué ${T[sel][0]} tiene puntaje ${Math.round(s*100)}</div>`+f.map(x=>bar(x[0],x[1]*100,'+'+Math.round(x[1]*x[2]*100),x[1]>.5?'hot':'lite')).join('')+'<p class="note">Un pago alto no se bloquea solo: pasa a revisión antes de despachar.</p>'};
+  root.addEventListener('click',e=>{const b=e.target.closest('#aiPq [data-k]');if(b){chat(+b.dataset.k);return}const r=e.target.closest('[data-t]');if(r){sel=+r.dataset.t;tx()}});chat(0);tx();}
+};
+
+AI['crisp-dm']={
+ html:()=>`<div class="acts" style="align-items:center"><span class="lbl">Endpoint</span>${seg('aiCe',[['lluvia','POST /alerta-lluvia'],['credito','POST /riesgo-credito']],'lluvia')}</div><div class="two" style="margin-top:12px"><div class="card ctl" id="aiCi"></div><div class="card"><h4>Respuesta de la API</h4><pre class="term" id="aiCj"></pre><div class="lbl" style="margin-top:8px">Aporte de cada variable al puntaje</div><div id="aiCx"></div></div></div>`,
+ init:root=>{let ep='lluvia';const sig=z=>1/(1+Math.exp(-z));
+  const IN={lluvia:[['hum','Humedad 3pm (%)',0,100,1,72],['rain','Lluvia de hoy (mm)',0,40,1,6],['pres','Presión 3pm (hPa)',990,1035,1,1009],['gust','Ráfaga máxima (km/h)',10,100,1,48]],credito:[['monto','Monto (millones CLP)',1,20,1,6],['plazo','Plazo (meses)',6,72,6,24],['atr','Atrasos previos',0,6,1,1],['ant','Antigüedad laboral (años)',0,20,1,4]]};
+  const form=()=>{$('#aiCi',root).innerHTML=`<h4>Datos de entrada</h4>`+IN[ep].map(x=>`<label for="aiC_${x[0]}"><span>${x[1]}<output id="aiC_${x[0]}o">${x[5]}</output></span><input type="range" id="aiC_${x[0]}" min="${x[2]}" max="${x[3]}" step="${x[4]}" value="${x[5]}"></label>`).join('')+`<p class="note">${ep==='lluvia'?'Usa variables que el notebook identificó como más correlacionadas, y el umbral 0,35 del mejor modelo.':'Usa la fórmula de ejemplo de la demo de riesgo.'}</p>`;go()};
+  const go=()=>{const v={};IN[ep].forEach(x=>{v[x[0]]=+$('#aiC_'+x[0],root).value;$('#aiC_'+x[0]+'o',root).textContent=v[x[0]]});let parts,b,th,lab;
+   if(ep==='lluvia'){parts=[['Humedad 3pm',.06*(v.hum-51)],['Lluvia de hoy',.09*v.rain],['Presión 3pm',-.1*(v.pres-1015)],['Ráfaga',.02*(v.gust-40)]];b=-1.6;th=.35;lab=['llueve','no_llueve']}
+   else{parts=[['Monto',.08*v.monto],['Plazo',.02*v.plazo],['Atrasos previos',.65*v.atr],['Antigüedad laboral',-.12*v.ant]];b=-2.2;th=.5;lab=['revisar','aprobar']}
+   const p=sig(b+parts.reduce((a,x)=>a+x[1],0)),pos=p>=th,top=parts.slice().sort((a,c)=>Math.abs(c[1])-Math.abs(a[1])).slice(0,3);
+   $('#aiCj',root).innerHTML=`{\n  <span class="k">"probabilidad"</span>: ${p.toFixed(3)},\n  <span class="k">"umbral"</span>: ${th},\n  <span class="k">"decision"</span>: <span class="${pos?'e':'o'}">"${pos?lab[0]:lab[1]}"</span>,\n  <span class="k">"razones"</span>: [${top.map(x=>`"${x[0]} ${x[1]>=0?'sube':'baja'} el riesgo"`).join(', ')}],\n  <span class="k">"modelo"</span>: "prototipo-${ep}-v0"\n}`;
+   const mx=Math.max(...parts.map(x=>Math.abs(x[1])),.5);$('#aiCx',root).innerHTML=parts.map(x=>`<div class="row"><span>${x[0]}</span><div style="display:grid;grid-template-columns:1fr 1fr"><div class="bar" style="justify-content:flex-end;border-right:0"><i class="lite" style="width:${x[1]<0?-x[1]/mx*100:0}%"></i></div><div class="bar" style="border-left:1px solid var(--ink)"><i class="hot" style="width:${x[1]>0?x[1]/mx*100:0}%"></i></div></div><b>${x[1]>=0?'+':''}${dec(x[1],2)}</b></div>`).join('')};
+  root.addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('aiC_'))go()});
+  root.addEventListener('click',e=>{const s=e.target.closest('#aiCe button');if(s){ep=s.dataset.v;setSeg(root,'aiCe',ep);form()}});form();}
+};
+
+AI['deep-learning']={
+ html:()=>`<div class="lbl">Mensaje entrante (elige o escribe)</div>${optBtns('aiLq',['Me cobraron dos veces la boleta de noviembre, necesito que lo solucionen hoy','Hola, ¿pueden enviarme una cotización del plan anual? Gracias','La app no funciona desde ayer y no puedo entrar con mi clave, otra vez lo mismo','Excelente atención, el pedido llegó antes de lo esperado'],0)}
+  <form id="aiLf" style="margin-top:8px;display:grid;gap:8px"><textarea id="aiLt" class="num-in" rows="2" style="padding:8px;min-height:64px" aria-label="Mensaje">Me cobraron dos veces la boleta de noviembre, necesito que lo solucionen hoy</textarea><div class="acts"><button class="btn" type="submit">Clasificar</button><button class="btn ghost" type="button" id="aiLx">Restablecer ejemplo</button></div></form>
+  <div class="two" style="margin-top:12px"><div class="card"><h4>Tema y derivación</h4><div id="aiLa"></div></div><div class="card"><h4>Tono y urgencia</h4><div id="aiLb"></div></div></div><div class="card" style="margin-top:12px"><h4>Palabras que influyeron</h4><p id="aiLm" style="margin:0;font-size:16px"></p></div>`,
+ init:root=>{const TOP={'Facturación y cobros':['cobro','cobraron','boleta','factura','pago','reembolso'],'Soporte técnico':['app','no funciona','clave','error','entrar','acceso'],'Despacho':['pedido','envio','llego','despacho','entrega'],'Comercial':['cotizacion','precio','plan','comprar','contratar']};
+  const NEG=['dos veces','otra vez','molesto','pesimo','reclamo','no funciona','no puedo','inaceptable'],POS=['gracias','excelente','feliz','antes de lo esperado'],URG=['hoy','urgente','ahora','ya mismo','desde ayer'];
+  const run=txt=>{const t=norm(txt),h=hits(txt,TOP),tot=h.reduce((a,x)=>a+x[1].length,0)||1,neg=NEG.filter(w=>t.includes(norm(w))),pos=POS.filter(w=>t.includes(norm(w))),urg=URG.filter(w=>t.includes(norm(w)));
+   const tone=neg.length>pos.length?['Negativo','bad']:pos.length>neg.length?['Positivo','good']:['Neutro','mid'],u=clamp(.15+neg.length*.25+urg.length*.3,0,1),best=h[0][1].length?h[0]:null;
+   $('#aiLa',root).innerHTML=best?`<p style="margin:0 0 8px">Derivar a: <b>${best[0]}</b></p>`+h.map(x=>bar(x[0],x[1].length/tot*100,Math.round(x[1].length/tot*100)+'%',x===best?'hot':'lite')).join(''):'<p style="margin:0">Sin tema claro: <b>bandeja general</b> para revisión manual.</p>';
+   $('#aiLb',root).innerHTML=`<p style="margin:0 0 8px">Tono: <span class="pill ${tone[1]}">${tone[0]}</span></p>${bar('Urgencia',u*100,u>.6?'Alta':u>.35?'Media':'Baja',u>.6?'hot':'')}<p class="note">${u>.6?'Sube al inicio de la cola y avisa al responsable.':'Se atiende en orden de llegada.'}</p>`;
+   $('#aiLm',root).innerHTML=markWords(txt,[...h.flatMap(x=>x[1]),...neg,...pos,...urg])};
+  root.addEventListener('click',e=>{const b=e.target.closest('#aiLq [data-k]');if(b){$('#aiLt',root).value=b.textContent;pick(root,'aiLq',+b.dataset.k);run(b.textContent)}});
+  root.addEventListener('submit',e=>{e.preventDefault();pick(root,'aiLq',-1);run($('#aiLt',root).value)});
+  root.addEventListener('click',e=>{if(e.target.id==='aiLx'){const q=$('#aiLq [data-k="0"]',root).textContent;$('#aiLt',root).value=q;pick(root,'aiLq',0);run(q)}});run($('#aiLt',root).value);}
+};
+
+AI['oracle-plsql']={
+ html:()=>`<div class="acts" style="align-items:center">${seg('aiOm',[['sql','Pregunta → SQL'],['doc','Documentar y revisar el trigger']],'sql')}</div><div id="aiOb" style="margin-top:12px"></div>`,
+ init:root=>{const QS=[['¿Cuántos postulantes quedaron seleccionados?',"SELECT COUNT(*) AS seleccionados\nFROM RESULTADO_POSTULACION\nWHERE estado = 'SELECCIONADO';",'Cuenta filas con estado SELECCIONADO.'],
+  ['¿Cuál es el puntaje promedio de los no seleccionados?',"SELECT ROUND(AVG(puntaje)) AS promedio\nFROM RESULTADO_POSTULACION\nWHERE estado = 'NO SELECCIONADO';",'Promedia el puntaje final del grupo no seleccionado.'],
+  ['¿Quiénes quedaron a menos de 200 puntos del corte?',"SELECT run_postulante, puntaje\nFROM RESULTADO_POSTULACION\nWHERE puntaje BETWEEN 4300 AND 4499\nORDER BY puntaje DESC;",'Lista a quienes quedaron justo bajo los 4.500 puntos.'],
+  ['Top 5 puntajes',"SELECT run_postulante, puntaje\nFROM RESULTADO_POSTULACION\nORDER BY puntaje DESC\nFETCH FIRST 5 ROWS ONLY;",'Ordena de mayor a menor y toma los cinco primeros.']];
+  let mode='sql',qi=0;
+  const draw=()=>{const b=$('#aiOb',root);
+   if(mode==='sql'){b.innerHTML=`${optBtns('aiOq',QS.map(q=>q[0]),qi)}<div class="two" style="margin-top:12px"><pre class="term">${QS[qi][1].replace(/\b(SELECT|FROM|WHERE|AND|BETWEEN|ORDER BY|DESC|FETCH FIRST|ROWS ONLY|AS|COUNT|ROUND|AVG)\b/g,'<span class="k">$1</span>')}</pre><div class="card"><h4>Explicación</h4><p style="margin:0">${QS[qi][2]}</p><div style="margin-top:10px">${conf(.9)}</div><p class="note">El SQL se muestra para revisión; no se ejecuta solo. Las tablas vienen del esquema del examen.</p></div></div>`;return}
+   const O=[['Valores nulos','Si alguno de los seis puntajes llega NULL, la suma queda NULL y el postulante se guarda como NO SELECCIONADO sin puntaje.','Envolver cada campo en NVL(campo, 0) o validar antes del INSERT.','bad'],
+    ['RETURN en el bloque EXCEPTION','El manejador termina con RETURN 0. En un trigger, RETURN no admite un valor de retorno, así que el objeto no debería compilar.','Quitar el RETURN 0; basta con registrar el error en ERROR_PROCESO.','bad'],
+    ['Corte fijo en el código','El umbral 4.500 está escrito en el trigger: cambiarlo exige recompilar.','Leerlo desde una tabla de parámetros.','mid'],
+    ['WHEN OTHERS','Captura cualquier error y lo registra, pero la postulación queda sin resultado y nadie lo nota.','Agregar una alerta o reproceso para las filas en ERROR_PROCESO.','mid']];
+   b.innerHTML=`<div class="two"><div class="card"><h4>Documentación generada</h4><table class="mini"><tbody><tr><th>Objeto</th><td>TRG_RESULTADO_POSTULACION</td></tr><tr><th>Se dispara</th><td>AFTER INSERT, por cada fila de DETALLE_PUNTAJE_POSTULACION</td></tr><tr><th>Lee</th><td>Seis puntajes de la fila nueva</td></tr><tr><th>Escribe</th><td>RESULTADO_POSTULACION (RUN, puntaje, estado); ERROR_PROCESO si falla</td></tr><tr><th>Regla</th><td>ROUND(suma) ≥ 4.500 → SELECCIONADO; si no, NO SELECCIONADO</td></tr></tbody></table></div>
+    <div class="card"><h4>Observaciones de revisión (a validar por una persona)</h4>${O.map(o=>`<div class="mc" style="grid-template-columns:minmax(0,1fr)"><div><span class="pill ${o[3]}">${o[0]}</span><p style="margin:6px 0 2px;font-size:14px">${o[1]}</p><p class="note" style="margin:0">Sugerencia: ${o[2]}</p></div></div>`).join('')}</div></div>`};
+  root.addEventListener('click',e=>{const s=e.target.closest('#aiOm button');if(s){mode=s.dataset.v;setSeg(root,'aiOm',mode);draw();return}const q=e.target.closest('#aiOq [data-k]');if(q){qi=+q.dataset.k;draw()}});draw();}
+};
+
+AI['e-shop']={
+ html:()=>`<div class="acts" style="align-items:center"><span class="lbl">Escenario</span>${seg('aiEs',[['ok','En plan'],['prov','Proveedor atrasado'],['gasto','Gasto acelerado']],'prov')}</div>
+  <div class="ctl" style="margin-top:8px;max-width:420px"><label for="aiEw"><span>Semana actual del proyecto<output id="aiEwo">6</output></span><input type="range" id="aiEw" min="1" max="12" step="1" value="6"></label></div>
+  <div class="two" style="margin-top:10px"><div class="card"><h4>Valor ganado: planificado, ganado y costo real (acumulado, % del presupuesto)</h4><div class="fig" id="aiEc"></div><div class="key"><span><i class="dot" style="background:var(--mute)"></i>Planificado</span><span><i class="dot"></i>Valor ganado</span><span><i class="dot" style="background:var(--red)"></i>Costo real</span></div></div>
+  <div class="card"><h4>Indicadores y alertas</h4><div class="kpis" id="aiEk"></div><div id="aiEa" style="margin-top:10px"></div></div></div>`,
+ init:root=>{let sc='prov',wk=6;const PV=w=>100/(1+Math.exp(-(w-6.5)/1.6));
+  const EV=w=>sc==='prov'?PV(w)*(w>3?Math.max(.7,1-(w-3)*.05):1):sc==='gasto'?PV(w)*.98:PV(w)*1.01;
+  const AC=w=>sc==='gasto'?EV(w)*(w>2?1+(w-2)*.045:1):EV(w)*1.02;
+  const draw=()=>{const el=$('#aiEc',root),W=wOf(el),H=190,pl=34,pr=10,pt=10,pb=24,X=w=>pl+(w-1)/11*(W-pl-pr),Y=v=>pt+(1-v/110)*(H-pt-pb),line=(f,col,to,dash)=>`<polyline points="${Array.from({length:to},(_,i)=>X(i+1)+','+Y(f(i+1))).join(' ')}" fill="none" stroke="${col}" stroke-width="2.5" ${dash?'stroke-dasharray="5 4"':''}/>`;
+   el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Curvas de valor ganado">${[0,50,100].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" style="font-size:11px;fill:var(--mute)">${v}%</text>`).join('')}${line(PV,'var(--mute)',12,true)}${line(EV,'var(--ink)',wk)}${line(AC,'var(--red)',wk)}<line x1="${X(wk)}" x2="${X(wk)}" y1="${pt}" y2="${H-pb}" stroke="var(--ink)" stroke-dasharray="2 3"/>${[1,4,8,12].map(w=>`<text x="${X(w)}" y="${H-6}" text-anchor="middle" style="font-size:11px;fill:var(--mute)">S${w}</text>`).join('')}</svg>`;
+   const spi=EV(wk)/PV(wk),cpi=EV(wk)/AC(wk);$('#aiEk',root).innerHTML=kpi('SPI (plazo)',dec(spi,2),spi<.9?'atrasado':'en plan',spi<.9?'alert':'good')+kpi('CPI (costo)',dec(cpi,2),cpi<.9?'sobre costo':'en presupuesto',cpi<.9?'alert':'good');
+   const A=[];if(spi<.9)A.push(['ES-01 · Proveedor','El avance real va bajo lo planificado desde hace varias semanas.','Activar la respuesta planificada: proveedor alternativo y reprogramar hitos dependientes.']);if(cpi<.9)A.push(['ES-06 · Presupuesto','Se gasta más de lo que se avanza.','Revisar alcance de la próxima entrega y usar la reserva de contingencia.']);
+   $('#aiEa',root).innerHTML=A.length?A.map(a=>`<div class="hint" style="border-color:var(--red);margin-bottom:6px"><b>Alerta temprana: ${a[0]}</b>${a[1]}<br><span class="note" style="margin:0">Respuesta sugerida: ${a[2]}</span></div>`).join(''):'<p class="note" style="margin:0">Sin alertas: SPI y CPI sobre 0,90.</p>'};
+  root.addEventListener('input',e=>{if(e.target.id==='aiEw'){wk=+e.target.value;$('#aiEwo',root).textContent=wk;draw()}});
+  root.addEventListener('click',e=>{const s=e.target.closest('#aiEs button');if(s){sc=s.dataset.v;setSeg(root,'aiEs',sc);draw()}});draw();return draw;}
+};
+
+const CTRL={
+ codeflow:'los datos son de estudiantes, muchos menores de edad: se usan anonimizados y solo dentro de la plataforma. Antes de reemplazar las pistas fijas, comparar ambas en el piloto. Si se usa un modelo de lenguaje externo, el costo crece por consulta, así que conviene guardar en caché las pistas por tipo de error.',
+ tellevoapp:'la ubicación es un dato sensible: se agrega por sector y franja, nunca se guarda la ruta individual. La estimación se valida contra la demanda real de algunas semanas antes de mostrar recomendaciones.',
+ 'data-warehouse':'el asistente solo lee vistas autorizadas y nunca escribe. Cada respuesta muestra su SQL para que se pueda auditar, y las preguntas fuera del catálogo se derivan a un analista. El costo principal es mantener el catálogo de preguntas y KPI.',
+ 'big-data-nestle':'la banda se recalcula con el historial reciente, así que conviene revisar las falsas alarmas durante las primeras semanas y ajustar la sensibilidad. Separar alertas de negocio (caídas o peaks) de alertas de calidad de datos evita confundir un error de carga con una caída real.',
+ 'qa-madaax':'la clasificación es una sugerencia y siempre la confirma una persona. El registro de aceptaciones y correcciones es lo que permite decidir si el prototipo sirve. Las incidencias pueden contener datos de usuarios: se anonimizan antes de usarlas.',
+ 'pet-amigos':'el asistente nunca muestra datos de tarjeta y solo responde sobre el pedido del cliente autenticado. Las preguntas fuera de alcance se derivan a una persona. Un puntaje de riesgo alto envía el pago a revisión, no lo rechaza solo.',
+ 'crisp-dm':'antes de usar un puntaje en decisiones sobre personas hay que revisar sesgos y poder explicar cada decisión; por eso la API devuelve sus razones. El hallazgo del R² bajo aplica aquí: sin variables propias del negocio, el modelo aporta poco.',
+ 'deep-learning':'los mensajes contienen datos personales: se anonimizan antes de entrenar o evaluar. Se parte con un modelo preentrenado y se mide contra una muestra etiquetada a mano; si el acierto no supera a la clasificación manual, no se activa.',
+ 'oracle-plsql':'el asistente genera SQL y documentación para revisión; no ejecuta cambios en la base. Las observaciones de la revisión las confirma una persona antes de modificar un objeto en producción.',
+ 'e-shop':'las alertas dependen de que el avance y los gastos se registren a tiempo; sin ese dato, el indicador se atrasa. Los umbrales (0,90) se ajustan con el equipo del proyecto, y la respuesta sugerida sale del registro de riesgos ya aprobado.'
+};
+/* ---------- tablero ---------- */
+$('#reads').innerHTML=[[P.length,'proyectos'],[AREAS.length,'áreas'],[P.filter(p=>p.main==='bd'||p.sup.includes('bd')).length,'con bases de datos'],[P.filter(p=>p.path).length,'con evidencia en GitHub']].map(r=>`<div class="read"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+let filter='all',query='',cur='codeflow',tab='ficha';
+function chips(){$('#filters').innerHTML=[['all','Todos']].concat(AREAS).map(a=>`<button class="chip" type="button" data-f="${a[0]}" aria-pressed="${filter===a[0]}">${esc(a[1])}</button>`).join('')}
+function visible(){const q=norm(query.trim());return P.filter(p=>(filter==='all'||p.main===filter||p.sup.includes(filter))&&(!q||norm([p.t,p.c,p.sub,p.sol,p.stack.join(' ')].join(' ')).includes(q)))}
+function list(){const vs=visible();$('#list').innerHTML=vs.length?vs.map(p=>`<li><button class="strip" type="button" data-id="${p.id}" aria-current="${p.id===cur}"><span class="n">${String(P.indexOf(p)+1).padStart(2,'0')}</span><span class="t">${esc(p.t)}</span><span class="c">${esc(p.c)}</span></button></li>`).join(''):'<li class="empty">Ningún proyecto coincide con la búsqueda o el filtro.</li>';$('#count').textContent=`${vs.length} de ${P.length} visibles`}
+function pane(p){
+ if(tab==='ficha'){const links=p.path?`<a class="btn" href="${url(p.path)}">Ver en GitHub</a>`+(p.path2?`<a class="btn ghost" href="${url(p.path2)}">Evidencia complementaria</a>`:''):'';
+  return `<div class="facts"><div><h3>Problema</h3><p>${esc(p.prob)}</p></div><div><h3>Solución</h3><p>${esc(p.sol)}</p></div><div class="full"><h3>Stack</h3><div class="tags">${p.stack.map(s=>`<span>${esc(s)}</span>`).join('')}</div></div><div><h3>Mi aporte</h3><p>${esc(p.rol)}</p></div><div><h3>Evidencia</h3><ul>${p.ev.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div></div><div class="links">${links}</div>${p.path?'':'<p class="note">Documentación disponible a solicitud; este proyecto aún no está publicado en el repositorio.</p>'}`}
+ if(tab==='sim')return `<div id="simRoot">${D[p.id].html()}</div>`;
+ const a=p.ai;return `<div class="ai"><h3>${esc(a.n)}</h3><p>${esc(a.p)}</p><dl><dt>En la empresa</dt><dd>${esc(a.use)}</dd><dt>Datos necesarios</dt><dd>${esc(a.data)}</dd><dt>Primer paso</dt><dd>${esc(a.paso)}</dd><dt>Complejidad</dt><dd>${esc(a.lvl)} (estimación propia)</dd></dl></div><div class="card" style="margin-top:14px"><h4>Prototipo interactivo</h4><div id="aiRoot">${AI[p.id].html()}</div></div><p class="note"><b>Validación, privacidad y costo:</b> ${esc(CTRL[p.id])}</p>`}
+function detail(){stopAll();redraw=null;const p=P.find(x=>x.id===cur);const T=[['ficha','Ficha y evidencia'],['sim','Demo interactiva'],['ia','Uso de IA en el proyecto']];
+ $('#detail').innerHTML=`<p class="cat">${esc(p.c)} · Área principal: ${esc(aname(p.main))}</p><h2>${esc(p.t)}</h2><p class="sub">${esc(p.sub)}</p><div class="tabs" role="tablist" aria-label="Secciones del proyecto">${T.map(t=>`<button class="tab" role="tab" type="button" id="tab-${t[0]}" data-t="${t[0]}" aria-selected="${tab===t[0]}" aria-controls="pane" tabindex="${tab===t[0]?0:-1}">${t[1]}</button>`).join('')}</div><div class="pane" id="pane" role="tabpanel" aria-labelledby="tab-${tab}">${pane(p)}</div>`;
+ if(tab==='ia'){const r=$('#aiRoot');try{redraw=AI[p.id].init(r)||null}catch(err){console.error(err);r.insertAdjacentHTML('beforeend','<p class="note">El prototipo no pudo cargarse en este navegador.</p>')}}
+ if(tab==='sim'){const r=$('#simRoot');try{redraw=D[p.id].init(r)||null}catch(err){console.error(err);r.insertAdjacentHTML('beforeend','<p class="note">La demo no pudo cargarse en este navegador.</p>')}}}
+function matrix(){$('#mx').innerHTML=`<thead><tr><th scope="col" style="text-align:left">Proyecto</th>${AREAS.map(a=>`<th scope="col">${esc(a[1])}</th>`).join('')}</tr></thead><tbody>${P.map(p=>`<tr><th scope="row"><a href="#${p.id}">${esc(p.t)}</a></th>${AREAS.map(a=>`<td>${p.main===a[0]?'<i class="dot" title="Área principal"></i>':p.sup.includes(a[0])?'<i class="dot lite" title="Área de apoyo"></i>':''}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><td style="text-align:left">Proyectos por área</td>${AREAS.map(a=>`<td>${P.filter(p=>p.main===a[0]||p.sup.includes(a[0])).length}</td>`).join('')}</tr></tfoot>`}
+function render(){chips();list();detail()}
+function select(id){cur=id;tab='ficha';history.replaceState(null,'','#'+id);list();detail()}
+function fromHash(scroll){const h=location.hash.slice(1);if(!P.some(p=>p.id===h))return;const p=P.find(x=>x.id===h);if(!visible().includes(p)){filter='all';query='';$('#q').value=''}cur=h;tab='ficha';render();if(scroll)$('#vitrina').scrollIntoView({behavior:'smooth'})}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;const vs=visible();if(vs.length&&!vs.some(p=>p.id===cur)){cur=vs[0].id;tab='ficha';history.replaceState(null,'','#'+cur)}render()});
+$('#q').addEventListener('input',e=>{query=e.target.value;const vs=visible();if(vs.length&&!vs.some(p=>p.id===cur)){cur=vs[0].id;tab='ficha';detail()}list()});
+$('#qx').addEventListener('click',()=>{query='';$('#q').value='';list();$('#q').focus()});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;select(b.dataset.id);if(window.matchMedia('(max-width:860px)').matches)$('#detail').scrollIntoView({behavior:'smooth',block:'start'})});
+$('#list').addEventListener('keydown',e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;const bs=$$('#list .strip'),i=bs.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=bs[clamp(i+(e.key==='ArrowDown'?1:-1),0,bs.length-1)];select(n.dataset.id);$(`#list [data-id="${n.dataset.id}"]`).focus()});
+$('#detail').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;tab=t.dataset.t;detail();$('#tab-'+tab).focus()});
+$('#detail').addEventListener('keydown',e=>{const t=e.target.closest('.tab');if(!t||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'))return;const ts=$$('.tab'),i=ts.indexOf(t);tab=ts[(i+(e.key==='ArrowRight'?1:ts.length-1))%ts.length].dataset.t;detail();$('#tab-'+tab).focus()});
+let lastW=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.width);if(Math.abs(w-lastW)<4)return;lastW=w;if(redraw)requestAnimationFrame(()=>{try{redraw()}catch(err){}})});ro.observe($('#detail'));
+window.addEventListener('hashchange',()=>fromHash(true));
+matrix();render();fromHash(false);
+}
+</script>
+</body>
+</html>
